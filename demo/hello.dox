@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<dasho version="11.3.0">
+  <inputpath>
+    <pathelement location="hello.jar"/>
+  </inputpath>
+  <classpath useJDKHome="true" JDKHome="C:/Program Files/Microsoft/jdk-17.0.20.101-hotspot">
+    <pathelement location="hello.jar" handler="library"/>
+  </classpath>
+  <entrypoints>
+    <unconditional name="demo.Hello"/>
+  </entrypoints>
+  <output>
+    <jar path="hello-obf.jar"/>
+  </output>
+  <rename obfuscate="true"/>
+  <controlflow name="default" enabled="true"/>
+  <stringencrypt name="default" enabled="true"/>
+</dasho>
