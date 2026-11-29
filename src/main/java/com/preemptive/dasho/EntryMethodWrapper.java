@@ -10,16 +10,16 @@ import com.preemptive.dasho.dox.model.EntryMethodType;
 public final class EntryMethodWrapper
 extends JavaTypeProperty<EntryMethodType>
 implements EnabledState {
-    private AnnotationExpression javaType;
+    private AnnotationExpression javaTypeLocal;
 
     public EntryMethodWrapper(EntryMethodType param1) {
         super(param1);
-        this.javaType = new AnnotatedTypeMatchRule((AnnotatedJavaType)param1);
+        this.javaTypeLocal = new AnnotatedTypeMatchRule((AnnotatedJavaType)param1);
     }
 
     @Override
     public AnnotationExpression getJavaType() {
-        return this.javaType;
+        return this.javaTypeLocal;
     }
 
     @Override
