@@ -80,11 +80,11 @@ extends WizardBranchController {
         this.supportJarWizard = WizardPage.createWizard((String)"New Project Wizard", (Class[])this.supportPages, (WizardPage.WizardResultProducer)new GradleConfigMigrator(param1, param2));
     }
 
-    public Wizard createWizard() {
-        return this.importWizard;
-    }
-
     public SupportJarWizard getSupportJarWizard() {
+        // NOTE(deobf): WizardBranchController.createWizard() is final in the bundled
+        // wizard library; the flattened source had grown an override for it, which
+        // made the class unloadable (IncompatibleClassChangeError) and took the whole
+        // setup wizard down. Call the inherited method instead.
         return NewProjectWizardController.createSupportJarWizard(this.createWizard());
     }
 

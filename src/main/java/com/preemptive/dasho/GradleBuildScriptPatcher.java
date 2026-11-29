@@ -37,17 +37,17 @@ extends AndroidGradleWizard {
         super(param1, param2);
     }
 
-    public Object finish(Object param1, Map param2) {
+    public Object finish(Map param1) {
         TaskProgressReporter.reportError(Messages.NEW_PROJECT_WIZARD_DASH_O_GRADLE_PLUGIN_FOR_ANDROID);
-        this.setProjectData(param2);
+        this.setProjectData(param1);
         this.refresh();
-        String v2 = ProjectWizardPage.getInputNameFromMap(param2);
+        String v2 = ProjectWizardPage.getInputNameFromMap(param1);
         File v3 = new File(v2);
         File v4 = v3.getParentFile();
         try {
-            this.writePatchedScript(v3, v4, ProjectWizardPage.isAndroidLibraryProjectFlag(param2));
+            this.writePatchedScript(v3, v4, ProjectWizardPage.isAndroidLibraryProjectFlag(param1));
             this.deleteOldProjectDox(v3);
-            if (ProjectWizardPage.isAndroidLibraryProjectFlag(param2)) {
+            if (ProjectWizardPage.isAndroidLibraryProjectFlag(param1)) {
                 this.writeLibraryRules(v3);
             }
             this.copyGitIgnore(v3, v4);

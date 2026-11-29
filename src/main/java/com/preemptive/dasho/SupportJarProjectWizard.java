@@ -22,10 +22,7 @@ import javax.swing.JOptionPane;
 public class SupportJarProjectWizard
 extends SupportJarWizard {
 
-    @Override
-    public Object finish(Object param1, java.util.Map param2) {
-        return this.finish(param2);
-    }
+
     public SupportJarProjectWizard(UserMessageListener param1, ProductInfo param2) {
         super(param1, param2);
     }

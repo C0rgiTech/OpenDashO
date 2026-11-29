@@ -109,8 +109,11 @@ Nothing says "job security" like a JAR whose stack traces are named `a.b.c`.
 5. Patch the constant-pool bookkeeping until the emitted bytecode stops making the verifier
    file complaints.
 6. Add a Gradle build, a splash screen, and this README.
+7. Wire the Setup Wizard back up: the rebuild had grown a method that overrode a `final`
+   method of the NetBeans wizard API, plus 21 compile-only stubs that shadowed classes the
+   jar already ships. The wizard died before it drew a single pixel. Both are gone now.
 
-Steps 2 through 5 took a while and produced a lot of profanity. Step 6 took an afternoon.
+Steps 2 through 7 took a while and produced a lot of profanity. Step 6 took an afternoon.
 
 ### Known differences from the original
 

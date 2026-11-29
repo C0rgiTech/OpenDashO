@@ -42,10 +42,6 @@ import javax.swing.JOptionPane;
 public class SpringProjectWizard
 extends SupportJarWizard {
 
-    @Override
-    public Object finish(Object param1, java.util.Map param2) {
-        return this.finish(param2);
-    }
     private WarArchive project;
     private final List<XmlDocument> inputEntries = new ArrayList<XmlDocument>();
     private final List<XmlDocument> excludedEntries = new ArrayList<XmlDocument>();

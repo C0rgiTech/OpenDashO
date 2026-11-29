@@ -31,10 +31,6 @@ import javax.swing.JOptionPane;
 public class AndroidSupportJarWizard
 extends SupportJarWizard {
 
-    @Override
-    public Object finish(Object param1, java.util.Map param2) {
-        return this.finish(param2);
-    }
     public AndroidSupportJarWizard(UserMessageListener param1, ProductInfo param2) {
         super(param1, param2);
     }

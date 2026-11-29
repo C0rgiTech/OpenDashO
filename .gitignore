@@ -17,3 +17,4 @@ out/
 hs_err_pid*.log
 replay_pid*.log
 .e2e2/
+.probe/

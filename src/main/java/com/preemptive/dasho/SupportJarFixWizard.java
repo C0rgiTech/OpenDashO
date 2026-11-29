@@ -52,8 +52,6 @@ extends SupportJarWizard {
         }
         return this;
     }
-    public Object finish(Object param1, java.util.Map param2) {
-        return this.finish(param2);
-    }
+
 }
 
