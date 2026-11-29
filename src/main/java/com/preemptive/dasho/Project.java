@@ -3789,13 +3789,14 @@ public class Project {
         return v1;
     }
 
-    private final RenamingClassOptionsType getClassOptions(RenamingType param1) {
-        RenamingClassOptionsType v2 = param1.getClassOptions();
-        if (v2 == null) {
-            v2 = this.objectFactory.createRenamingClassOptionsType();
-            param1.setClassOptions(v2);
+    private final RenamingClassOptionsType getClassOptions(RenamingType renamingType) {
+        RenamingClassOptionsType renamingClassOptionsType = renamingType.getClassOptions();
+        if (renamingClassOptionsType != null) {
+            return renamingClassOptionsType;
         }
-        return v2 = null;
+        renamingClassOptionsType = this.objectFactory.createRenamingClassOptionsType();
+        renamingType.setClassOptions(renamingClassOptionsType);
+        return renamingClassOptionsType;
     }
 
     public void setRename(boolean param1) {
