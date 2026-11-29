@@ -50,8 +50,8 @@ extends NameResolvingAdapter<SupertypeClassesRow> {
         JPanel v2 = new JPanel(new GridBagLayout());
         v2.setOpaque(false);
         v2.add((Component)new JScrollPane(this.ruleTree), new GridBagConstraintsBuilder(0, 0).gridSize(5, 2).expandBoth().fillHorizontal());
-        v2.add((Component)StringEncryptExcludePanel.y((JComponent)StringEncryptExcludePanel.i((String)"NewClass", (Action)this.editItem)), new GridBagConstraintsBuilder(0, 2).fillBoth().anchorNorth().insetTopLeft(v1));
-        v2.add((Component)StringEncryptExcludePanel.y((JComponent)StringEncryptExcludePanel.i((String)"NewMethod", (Action)this.openItem)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
+        v2.add((Component)StringEncryptExcludePanel.y((JComponent)StringEncryptExcludePanel.i((String)"NewClass", this.contextMenuHandler)), new GridBagConstraintsBuilder(0, 2).fillBoth().anchorNorth().insetTopLeft(v1));
+        v2.add((Component)StringEncryptExcludePanel.y((JComponent)StringEncryptExcludePanel.i((String)"NewMethod", this.popupMenuHandler)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)StringEncryptExcludePanel.y((JComponent)StringEncryptExcludePanel.i((String)"Edit", (Action)this.contextMenuHandler)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeft(v1));
         v2.add((Component)StringEncryptExcludePanel.y((JComponent)StringEncryptExcludePanel.i((String)"Delete", (Action)this.addDecorator)), new GridBagConstraintsBuilder(3, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)StringEncryptExcludePanel.y((JComponent)StringEncryptExcludePanel.i((String)"PreviewAll", (Action)this.popupMenuHandler)), new GridBagConstraintsBuilder(4, 2).fillBoth().anchorNorth().insetTopLeft(v1));

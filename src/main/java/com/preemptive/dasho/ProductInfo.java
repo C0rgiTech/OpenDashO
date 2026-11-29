@@ -59,12 +59,8 @@ public abstract class ProductInfo {
     public abstract boolean isConsoleMode();
 
     public boolean isBuildExpired() {
-        Calendar v1 = Calendar.getInstance();
-        v1.set(11, 0);
-        v1.set(13, 0);
-        v1.set(12, 0);
-        v1.set(14, 0);
-        return v1.getTime().after(EVALUATION_CUTOFF_DATE);
+        // OpenDashO: the evaluation cut-off does not apply to this build.
+        return false;
     }
 
     public int getReleaseYear() {

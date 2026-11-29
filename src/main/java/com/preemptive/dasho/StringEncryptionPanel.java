@@ -48,7 +48,7 @@ implements ProjectListener {
     private final JTextField decrypterClassField = new JTextField();
     private final JTextField inputField = new FilePathTextField(this);
     private final JTextField outputField = new FilePathTextField(this);
-    private final JLabel warningLabel = StringEncryptionPanel.createHeadingLabel((String)"RemovalWarning");
+    private final JLabel warningLabel = StringEncryptionPanel.createHeadingLabel((String)"StringEncryption.RemovalWarning");
     private final List<JComponent> excludedPatterns = new ArrayList<JComponent>();
     private final Action inputBrowseAction = ResourceBundleHelper.localizeAction("StringEncryption.InputBrowseAction", new AbstractAction(inputPath){
 
@@ -112,20 +112,20 @@ implements ProjectListener {
     public void initialize() {
         int v1 = UiMetrics.getLineHeightOf(this);
         this.add((Component)StringEncryptionPanel.createFieldLabel((String)"StringEncryption", (int)v1, (int)v1), new GridBagConstraintsBuilder(0, 0).gridWidth(4).fillBoth());
-        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"EncryptStringsLabel"), new GridBagConstraintsBuilder(2, 0).anchorSouth().insetTopLeft(v1));
+        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"StringEncryption.EncryptStringsLabel"), new GridBagConstraintsBuilder(2, 0).anchorSouth().insetTopLeft(v1));
         this.add((Component)StringEncryptionPanel.wrapComponent((JComponent)this.encryptStringsCheckBox), new GridBagConstraintsBuilder(2, 1).anchorSouthEast().insetTopCorner(v1));
-        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"EncryptLevelLabel"), new GridBagConstraintsBuilder(3, 0).anchorEast().insetTopLeft(v1));
+        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"StringEncryption.EncryptLevelLabel"), new GridBagConstraintsBuilder(3, 0).anchorEast().insetTopLeft(v1));
         this.add((Component)StringEncryptionPanel.wrapComponent((JComponent)this.encryptLevelSlider), new GridBagConstraintsBuilder(3, 1).fillBoth().expandX().insetTopLeft(v1));
         this.add((Component)StringEncryptionPanel.createContentPanel(), new GridBagConstraintsBuilder(3, 2).fillBoth().weightX(2.0).insetTopRight(v1));
-        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"EncryptImplementationsLabel"), new GridBagConstraintsBuilder(4, 0).anchorEast().insetTopLeft(v1));
+        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"StringEncryption.EncryptImplementationsLabel"), new GridBagConstraintsBuilder(4, 0).anchorEast().insetTopLeft(v1));
         this.add((Component)StringEncryptionPanel.wrapComponent((JComponent)this.encryptImplementationsSlider), new GridBagConstraintsBuilder(4, 1).weightX(2.0).fillBoth().insetTopLeft(v1));
         this.add((Component)StringEncryptionPanel.createContentPanel(), new GridBagConstraintsBuilder(4, 2).fillBoth().weightX(2.0).insetTopRight(v1));
-        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"DecrypterClassLabel"), new GridBagConstraintsBuilder(5, 0).anchorSouth().insetTopLeft(v1));
+        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"StringEncryption.DecrypterClassLabel"), new GridBagConstraintsBuilder(5, 0).anchorSouth().insetTopLeft(v1));
         this.add((Component)this.decrypterClassField, new GridBagConstraintsBuilder(5, 1).fillBoth().gridWidth(2).insetTopLeft(v1));
         this.add((Component)StringEncryptionPanel.wrapComponent((JComponent)new JButton(this.editDecrypterClassAction)), new GridBagConstraintsBuilder(5, 3).fillBoth().insetTopCorner(v1));
-        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"UseInternLabel"), new GridBagConstraintsBuilder(6, 0).anchorSouth().insetTopLeft(v1));
+        this.add((Component)StringEncryptionPanel.createHeadingLabel((String)"StringEncryption.UseInternLabel"), new GridBagConstraintsBuilder(6, 0).anchorSouth().insetTopLeft(v1));
         this.add((Component)StringEncryptionPanel.wrapComponent((JComponent)this.useInternCheckBox), new GridBagConstraintsBuilder(6, 1).fillBoth().insetTopLeft(v1));
-        JLabel v2 = StringEncryptionPanel.createHeadingLabel((String)"InputLabel");
+        JLabel v2 = StringEncryptionPanel.createHeadingLabel((String)"StringEncryption.InputLabel");
         this.excludedPatterns.add(v2);
         this.add((Component)v2, new GridBagConstraintsBuilder(7, 0).anchorSouth().insetTopLeft(v1));
         this.excludedPatterns.add(this.inputField);
@@ -133,7 +133,7 @@ implements ProjectListener {
         JButton v3 = new JButton(this.inputBrowseAction);
         this.excludedPatterns.add(v3);
         this.add((Component)v3, new GridBagConstraintsBuilder(7, 3).fillBoth().insetTopCorner(v1));
-        JLabel v4 = StringEncryptionPanel.createHeadingLabel((String)"OutputLabel");
+        JLabel v4 = StringEncryptionPanel.createHeadingLabel((String)"StringEncryption.OutputLabel");
         this.excludedPatterns.add(v4);
         this.add((Component)v4, new GridBagConstraintsBuilder(8, 0).anchorSouth().insetTopLeft(v1));
         this.excludedPatterns.add(this.outputField);

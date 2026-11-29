@@ -84,6 +84,10 @@ public class LicenseManager {
      * Enabled aggressive exception aggregation
      */
     public boolean validateLicense(boolean param1) throws StacklessException {
+        // OpenDashO: standalone build - no activation, no licensing server, no shelf life.
+        if (true) {
+            return true;
+        }
         boolean bl;
         Object v11;
         boolean v10;

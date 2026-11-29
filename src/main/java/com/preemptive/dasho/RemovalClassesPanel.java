@@ -92,7 +92,7 @@ extends NameResolvingAdapter<RemovalClassesPanel.RemovalClassesRule> {
         JPanel v2 = new JPanel(new GridBagLayout());
         v2.setOpaque(false);
         v2.add((Component)new JScrollPane(this.ruleTree), new GridBagConstraintsBuilder(0, 0).gridSize(4, 2).expandBoth().fillHorizontal());
-        v2.add((Component)RemovalClassesPanel.wrapComponent((JComponent)RemovalClassesPanel.isTableEditable((String)"NewClass", (Action)this.editItem)), new GridBagConstraintsBuilder(0, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
+        v2.add((Component)RemovalClassesPanel.wrapComponent((JComponent)RemovalClassesPanel.isTableEditable((String)"NewClass", this.popupMenuHandler)), new GridBagConstraintsBuilder(0, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)RemovalClassesPanel.wrapComponent((JComponent)RemovalClassesPanel.isTableEditable((String)"Edit", (Action)this.propertiesAction)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetTopLeft(v1));
         v2.add((Component)RemovalClassesPanel.wrapComponent((JComponent)RemovalClassesPanel.isTableEditable((String)"Delete", (Action)this.addDecorator)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)RemovalClassesPanel.wrapComponent((JComponent)RemovalClassesPanel.isTableEditable((String)"PreviewAll", (Action)this.popupMenuHandler)), new GridBagConstraintsBuilder(3, 2).fillBoth().anchorNorth().insetTopLeft(v1));

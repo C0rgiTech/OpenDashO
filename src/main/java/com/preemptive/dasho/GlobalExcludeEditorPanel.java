@@ -44,9 +44,11 @@ extends NameResolvingAdapter<ExcludeClass> {
 
     @Override
     public void initialize() {
-        this.initialize();
+        // OpenDashO: the section name was dropped by the decompiler, which turned
+        // this statement into a self-recursive call.
+        this.showError("GlobalExcl");
         super.initialize();
-        this.getPanel();
+        this.printMessage("GlobalExcl");
         this.treeEditor.getPrimaryComponent().newItem().addComponentSpanned(new JScrollPane(this.ruleModel)).setColumnSpan(3).addComponentSpanned(this.getPanel()).setColumnSpan(4).finishRow();
         this.dispose();
         this.refresh();
@@ -59,7 +61,7 @@ extends NameResolvingAdapter<ExcludeClass> {
         JPanel v2 = new JPanel(new GridBagLayout());
         v2.setOpaque(false);
         v2.add((Component)new JScrollPane(this.ruleTree), new GridBagConstraintsBuilder(0, 0).gridSize(6, 2).expandBoth().fillHorizontal());
-        v2.add((Component)GlobalExcludeEditorPanel.y((JComponent)GlobalExcludeEditorPanel.i((String)"NewClass", (Action)this.editItem)), new GridBagConstraintsBuilder(0, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
+        v2.add((Component)GlobalExcludeEditorPanel.y((JComponent)GlobalExcludeEditorPanel.i((String)"NewClass", this.contextMenuHandler)), new GridBagConstraintsBuilder(0, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)GlobalExcludeEditorPanel.y((JComponent)GlobalExcludeEditorPanel.i((String)"Edit", (Action)this.contextMenuHandler)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetTopLeft(v1));
         v2.add((Component)GlobalExcludeEditorPanel.y((JComponent)GlobalExcludeEditorPanel.i((String)"Delete", (Action)this.addDecorator)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)GlobalExcludeEditorPanel.y((JComponent)GlobalExcludeEditorPanel.i((String)"PreviewAll", (Action)this.popupMenuHandler)), new GridBagConstraintsBuilder(3, 2).fillBoth().anchorNorth().insetTopLeft(v1));

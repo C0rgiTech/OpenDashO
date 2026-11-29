@@ -312,6 +312,10 @@ public final class AnalyticsEventSender {
     }
 
     private static void trackWithPayload(Object param0, AttributionReportSection param1, Properties param2) {
+        // OpenDashO: telemetry is disabled - nothing leaves the machine.
+        if (true) {
+            return;
+        }
         if (!UniqueIdGenerator.isUuid(companyId)) {
             PLATFORM_INFO.severe("Company ID '" + companyId + "' is not valid.");
             return;

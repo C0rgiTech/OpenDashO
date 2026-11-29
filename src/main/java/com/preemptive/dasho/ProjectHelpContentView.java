@@ -54,7 +54,7 @@ implements ProjectListener {
         Insets v3 = new Insets(v2, v1, 0, 0);
         Insets v4 = new Insets(v2, v1, 0, v1);
         this.add((Component)HelpContentView.createFieldLabel((String)"Synthetic", (int)v1, (int)v1), new GridBagConstraintsBuilder(0, 0).gridWidth(2).fillBoth());
-        this.add((Component)HelpContentView.createHeadingLabel((String)"MakesyntheticLabel"), new GridBagConstraintsBuilder(1, 0).anchorSouth().insets(v3));
+        this.add((Component)HelpContentView.createHeadingLabel((String)"Synthetic.MakesyntheticLabel"), new GridBagConstraintsBuilder(1, 0).anchorSouth().insets(v3));
         this.add((Component)HelpContentView.wrapComponent(this.accessScopeListener), new GridBagConstraintsBuilder(1, 1).anchorSouthEast().insets(v4));
         this.add((Component)ProjectHelpContentView.createContentPanel(), new GridBagConstraintsBuilder(2, 1).fillHorizontal().expandBoth().insetBottom(v1));
         ResourceBundleHelper.localizeComponent("Synthetic", this);

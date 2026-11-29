@@ -53,9 +53,9 @@ extends NameResolvingAdapter<DoxClassEntry> {
         JPanel v2 = new JPanel(new GridBagLayout());
         v2.setOpaque(false);
         v2.add((Component)new JScrollPane(this.ruleTree), new GridBagConstraintsBuilder(0, 0).gridSize(7, 2).expandBoth().fillHorizontal());
-        v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"NewClass", (Action)this.editItem)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetLeft(v1));
-        v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"NewMethod", (Action)this.openItem)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeft(v1));
-        v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"NewField", (Action)this.addFieldItem)), new GridBagConstraintsBuilder(3, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
+        v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"NewClass", ((ModelTransferHandler)this.ruleTree).DROP_FLAVOR)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetLeft(v1));
+        v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"NewMethod", ((ModelTransferHandler)this.ruleTree).NODE_FLAVOR)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeft(v1));
+        v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"NewField", ((ModelTransferHandler)this.ruleTree).ITEM_FLAVOR)), new GridBagConstraintsBuilder(3, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"Edit", (Action)this.contextMenuHandler)), new GridBagConstraintsBuilder(4, 2).fillBoth().anchorNorth().insetTopLeft(v1));
         v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"Delete", (Action)this.addDecorator)), new GridBagConstraintsBuilder(5, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)MemberRuleEditorPanel.y((JComponent)MemberRuleEditorPanel.i((String)"PreviewAll", (Action)this.popupMenuHandler)), new GridBagConstraintsBuilder(6, 2).fillBoth().anchorNorth().insetTopLeft(v1));

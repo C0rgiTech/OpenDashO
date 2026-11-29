@@ -973,7 +973,7 @@ extends JFrame {
                                 }
                             }
                             catch (Exception exception) {}
-                            this.run(true);
+                            this.run(false);
                             break block5;
                         }
                         this.run(false);
@@ -1742,6 +1742,12 @@ extends JFrame {
     }
 
     private final void fireProjectChanged() {
+        // NOTE(deobf): listeners only care about the project that is going away;
+        // with no project open there is nothing to flush and every implementation
+        // dereferences the argument.
+        if (this.project == null) {
+            return;
+        }
         for (ProjectListener v2 : this.RECENT_PROJECTS) {
             v2.projectClosed(this.project);
         }
@@ -1881,8 +1887,8 @@ extends JFrame {
     }
 
     private final boolean isLicensed() {
-        License v1 = License.getInstance();
-        return v1 != null && !v1.hasExpiration() && v1.isExpired();
+        // OpenDashO: the window is always considered licensed, so every action stays enabled.
+        return true;
     }
 
     /*

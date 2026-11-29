@@ -53,7 +53,7 @@ extends AbstractEditorAction {
         this.dispose();
         this.refresh();
         ResourceBundleHelper.localizeComponent(this.includePath, this);
-        this.setItems(null, null);
+        this.handleContextMenu(null);
     }
 
     private final JPanel createPanel() {

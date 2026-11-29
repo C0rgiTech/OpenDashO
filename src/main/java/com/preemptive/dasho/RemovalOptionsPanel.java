@@ -218,14 +218,14 @@ implements ProjectListener {
             v4.add(RemovalOptionsPanel.wrapComponent((JComponent)v6));
         }
         this.add((Component)RemovalOptionsPanel.createFieldLabel((String)"Removal", (int)v1, (int)v1), new GridBagConstraintsBuilder(0, 0).fillBoth().gridWidth(4));
-        this.add((Component)RemovalOptionsPanel.createHeadingLabel((String)"UnusedClassesLabel"), new GridBagConstraintsBuilder(4, 0).anchorSouth().insetTopLeft(v1));
+        this.add((Component)RemovalOptionsPanel.createHeadingLabel((String)"Removal.UnusedClassesLabel"), new GridBagConstraintsBuilder(4, 0).anchorSouth().insetTopLeft(v1));
         this.add((Component)RemovalOptionsPanel.wrapComponent((JComponent)this.scopeCombo), new GridBagConstraintsBuilder(4, 1).anchorSouthEast().fillBoth().insetTopCorner(v1));
-        this.add((Component)RemovalOptionsPanel.createHeadingLabel((String)"UnusedMembersLabel"), new GridBagConstraintsBuilder(5, 0).anchorSouth().insetTopLeft(v1));
+        this.add((Component)RemovalOptionsPanel.createHeadingLabel((String)"Removal.UnusedMembersLabel"), new GridBagConstraintsBuilder(5, 0).anchorSouth().insetTopLeft(v1));
         this.add((Component)RemovalOptionsPanel.wrapComponent((JComponent)this.levelCombo), new GridBagConstraintsBuilder(5, 1).anchorSouthEast().fillBoth().insetTopCorner(v1));
-        this.add((Component)RemovalOptionsPanel.createHeadingLabel((String)"DebuggingLabel"), new GridBagConstraintsBuilder(6, 0).anchorEast().insetTopLeft(v1));
+        this.add((Component)RemovalOptionsPanel.createHeadingLabel((String)"Removal.DebuggingLabel"), new GridBagConstraintsBuilder(6, 0).anchorEast().insetTopLeft(v1));
         this.add((Component)RemovalOptionsPanel.wrapComponent((JComponent)v3), new GridBagConstraintsBuilder(6, 1).anchorNorth().fillBoth().gridWidth(2).insetTopCorner(v1));
         this.add((Component)RemovalOptionsPanel.createRowPanel((JButton)RemovalOptionsPanel.isTableEditable((String)"AllDebug", (Action)this.allDebugAction), (JButton)RemovalOptionsPanel.isTableEditable((String)"NoneDebug", (Action)this.allKeepAction), (int)v2), new GridBagConstraintsBuilder(6, 3).anchorNorth().fillBoth().insetTopCorner(v1));
-        this.add((Component)RemovalOptionsPanel.createHeadingLabel((String)"AttributesLabel"), new GridBagConstraintsBuilder(7, 0).anchorEast().insetTopLeft(v1));
+        this.add((Component)RemovalOptionsPanel.createHeadingLabel((String)"Removal.AttributesLabel"), new GridBagConstraintsBuilder(7, 0).anchorEast().insetTopLeft(v1));
         this.add((Component)RemovalOptionsPanel.wrapComponent((JComponent)v4), new GridBagConstraintsBuilder(7, 1).anchorNorth().fillBoth().gridSize(2, 2).insetTopCorner(v1));
         this.add((Component)RemovalOptionsPanel.createRowPanel((JButton)RemovalOptionsPanel.isTableEditable((String)"AllAttributes", (Action)this.selectAllAction), (JButton)RemovalOptionsPanel.isTableEditable((String)"NoneAttributes", (Action)this.selectNoneAction), (int)v2), new GridBagConstraintsBuilder(7, 3).anchorNorth().fillBoth().insetTopCorner(v1));
         this.add((Component)RemovalOptionsPanel.isTableEditable((String)"DefaultAttributes", (Action)this.refreshAction), new GridBagConstraintsBuilder(8, 3).anchorNorth().fillBoth().insetTopCorner(v1));

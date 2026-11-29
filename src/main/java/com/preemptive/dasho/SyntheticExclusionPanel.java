@@ -78,9 +78,9 @@ extends NameResolvingAdapter<SupertypeClassesRow> {
         JPanel v2 = new JPanel(new GridBagLayout());
         v2.setOpaque(false);
         v2.add((Component)new JScrollPane(this.ruleTree), new GridBagConstraintsBuilder(0, 0).gridSize(6, 2).expandBoth().fillHorizontal());
-        v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"NewClass", (Action)this.editItem)), new GridBagConstraintsBuilder(0, 2).fillBoth().anchorNorth().insetLeft(v1));
-        v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"NewMethod", (Action)this.openItem)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetTopLeft(v1));
-        v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"NewField", (Action)this.addFieldItem)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
+        v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"NewClass", ((ModelTransferHandler)this.ruleTree).DROP_FLAVOR)), new GridBagConstraintsBuilder(0, 2).fillBoth().anchorNorth().insetLeft(v1));
+        v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"NewMethod", ((ModelTransferHandler)this.ruleTree).NODE_FLAVOR)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetTopLeft(v1));
+        v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"NewField", ((ModelTransferHandler)this.ruleTree).ITEM_FLAVOR)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"Edit", (Action)this.contextMenuHandler)), new GridBagConstraintsBuilder(3, 2).fillBoth().anchorNorth().insetTopLeft(v1));
         v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"Delete", (Action)this.addDecorator)), new GridBagConstraintsBuilder(4, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)SyntheticExclusionPanel.y((JComponent)SyntheticExclusionPanel.i((String)"PreviewAll", (Action)this.popupMenuHandler)), new GridBagConstraintsBuilder(5, 2).fillBoth().anchorNorth().insetTopLeft(v1));

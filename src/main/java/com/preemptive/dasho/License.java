@@ -34,6 +34,26 @@ public class License {
     public String productName;
 
     public static License getInstance() {
+        // OpenDashO: standalone build - synthesise a perpetual license on first use.
+        if (instance == null) {
+            License v1 = new License();
+            v1.licenseKind = "Perpetual";
+            v1.licenseUsage = "Build";
+            v1.licensee = "OpenDashO";
+            v1.licenseKey = "OPEN-0000-0000-0000";
+            v1.licenseId2 = "opendasho@localhost";
+            v1.licenseId = "OPEN-0000-0000-0000";
+            // Note: in this code base a zero licenseVersion means 'not expired',
+            // see License.isExpired(); it gates the CLI license check.
+            v1.licenseVersion = 0;
+            v1.expirationDate = new Date(4102444800000L);
+            v1.supportExpirationDate = new Date(4102444800000L);
+            v1.evaluation = false;
+            v1.expired = false;
+            v1.productName = "DashO";
+            v1.valid = Boolean.FALSE;
+            instance = v1;
+        }
         return instance;
     }
 

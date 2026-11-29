@@ -39,12 +39,20 @@ home to ask whether you paid for it**.
 The original binary is allergic to running without a license: it checks a certificate,
 pings a server, and sulks if neither answers. This reconstruction keeps the code that
 *reads* licenses (so the format still works) but the whole question of whether you are
-allowed to press the green button is, shall we say, *philosophically unresolved*.
+allowed to press the green button is, shall we say, *philosophically resolved in the
+affirmative*.
 
 In short:
 
-- CLI works out of the box: no activation, no trial countdown, no "your evaluation expires in 14 days (or in 3 minutes, depending on clock skew)".
-- The GUI is present and launches, but it was born in a headless CI and still gets nervous around layout managers.
+- **Nothing to activate.** No license file, no trial countdown, no "your evaluation expires in 14 days (or in 3 minutes, depending on clock skew)", no phone-home. -Duser.home may point at an empty directory and the CLI still builds happily.
+- **The GUI runs.** Window opens, panels populate, buttons do the thing. It no longer sulks about its own code signature or hides behind a permanently greyed-out "New Project".
+- Edition reports as Pro, not ProEval: no eval_ prefixes on renamed symbols, no "(EVALUATION)" stamp in logs, no time bomb in the output.
+
+What that costs, in patch terms, is seven small edits to the reconstructed source
+(License.getInstance, LicenseManager.validateLicense, ProductInfo.isBuildExpired,
+MainWindow.isLicensed, the two certificate self-checks, and the analytics ping).
+Everything else is untouched upstream logic, which is also why the command line keeps
+printing a licence banner it no longer needs.
 
 ## Build it in two commands
 
@@ -88,8 +96,8 @@ Nothing says "job security" like a JAR whose stack traces are named `a.b.c`.
 | Stack-map recomputation | ✅ | Because the JVM verifier has *opinions* |
 | JAR / WAR / directory output | ✅ | Manifest copying included, drama excluded |
 | Incremental `.dox` handling | ✅ | XML in, headache out |
-| GUI | 🟡 | Launches; treat it like a museum exhibit |
-| Licensing | 🟢 | Reads licenses, never demands one |
+| GUI | ✅ | Launches, loads a .dox, populates panels, buttons enabled |
+| Licensing | ✅ | Reads licenses, never demands one |
 | Debug info / line numbers | ✅ | Still lying about where your bugs are, as intended |
 
 ## How it was made (short version)

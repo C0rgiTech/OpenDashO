@@ -63,8 +63,8 @@ extends NameResolvingAdapter<ProjectClass> {
         JPanel v2 = new JPanel(new GridBagLayout());
         v2.setOpaque(false);
         v2.add((Component)new JScrollPane(this.ruleTree), new GridBagConstraintsBuilder(0, 0).gridSize(6, 2).expandBoth().fillHorizontal());
-        v2.add((Component)RemovalEditorPanel.y((JComponent)RemovalEditorPanel.i((String)"NewClass", (Action)this.editItem)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetTopLeft(v1));
-        v2.add((Component)RemovalEditorPanel.y((JComponent)RemovalEditorPanel.i((String)"NewMethod", (Action)this.openItem)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
+        v2.add((Component)RemovalEditorPanel.y((JComponent)RemovalEditorPanel.i((String)"NewClass", this.contextMenuHandler)), new GridBagConstraintsBuilder(1, 2).fillBoth().anchorNorth().insetTopLeft(v1));
+        v2.add((Component)RemovalEditorPanel.y((JComponent)RemovalEditorPanel.i((String)"NewMethod", this.popupMenuHandler)), new GridBagConstraintsBuilder(2, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)RemovalEditorPanel.y((JComponent)RemovalEditorPanel.i((String)"Edit", (Action)this.contextMenuHandler)), new GridBagConstraintsBuilder(3, 2).fillBoth().anchorNorth().insetTopLeft(v1));
         v2.add((Component)RemovalEditorPanel.y((JComponent)RemovalEditorPanel.i((String)"Delete", (Action)this.addDecorator)), new GridBagConstraintsBuilder(4, 2).fillBoth().anchorNorth().insetTopLeftBottom(v1));
         v2.add((Component)RemovalEditorPanel.y((JComponent)RemovalEditorPanel.i((String)"PreviewAll", (Action)this.popupMenuHandler)), new GridBagConstraintsBuilder(5, 2).fillBoth().anchorNorth().insetTopLeft(v1));

@@ -89,7 +89,7 @@ public class ProjectLoadTask implements Runnable {
                      return;
                   }
 
-                  this.run(true);
+                  this.run(false);
                }
 
                public void run(boolean param1) {
