@@ -1,11 +1,10 @@
 package org.yaml.snakeyaml.reader;
 
-import com.preemptive.dasho.CharacterClass;
-import com.preemptive.dasho.ParseErrorLocation;
+import com.preemptive.dasho.support.text.CharacterClass;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
 import java.io.IOException;
 import java.util.Arrays;
 import org.yaml.snakeyaml.error.YAMLException;
-import org.yaml.snakeyaml.reader.ReaderException;
 
 public class Reader {
     private String name = "'reader'";

@@ -1,8 +1,5 @@
 package org.objectweb.asm;
 
-import org.objectweb.asm.ByteVector;
-import org.objectweb.asm.ModuleVisitor;
-import org.objectweb.asm.SymbolTable;
 
 public final class ModuleWriter
 extends ModuleVisitor {

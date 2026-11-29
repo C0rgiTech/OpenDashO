@@ -1,11 +1,5 @@
 package org.objectweb.asm;
 
-import org.objectweb.asm.ByteVector;
-import org.objectweb.asm.Label;
-import org.objectweb.asm.MethodWriter;
-import org.objectweb.asm.Symbol;
-import org.objectweb.asm.SymbolTable;
-import org.objectweb.asm.Type;
 
 public class Frame {
     public Label owner;

@@ -1,0 +1,24 @@
+package com.preemptive.dasho.android.dex;
+
+import com.preemptive.dasho.annotations.NonNull;
+import javax.annotation.Nullable;
+
+public class IndexOnlyNameRef
+extends DebugPosition {
+    private final int poolIndex;
+
+    public IndexOnlyNameRef(@NonNull DexInstructionReader param1) {
+        this.poolIndex = param1.readShort();
+    }
+
+    @Override
+    @Nullable
+    public String getName() {
+        return null;
+    }
+
+    @Override
+    public int getPosition() {
+        return this.poolIndex;
+    }
+}

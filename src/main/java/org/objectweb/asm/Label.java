@@ -1,9 +1,6 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.LabelOffsetNode;
-import org.objectweb.asm.ByteVector;
-import org.objectweb.asm.Frame;
-import org.objectweb.asm.MethodVisitor;
+import com.preemptive.dasho.bytecode.asm.LabelOffsetNode;
 
 public class Label {
     public static final Label EMPTY_LIST = new Label();

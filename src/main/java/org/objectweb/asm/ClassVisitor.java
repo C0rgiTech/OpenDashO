@@ -1,13 +1,6 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.ClassResourceLoader;
-import org.objectweb.asm.AnnotationVisitor;
-import org.objectweb.asm.Attribute;
-import org.objectweb.asm.FieldVisitor;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.ModuleVisitor;
-import org.objectweb.asm.RecordComponentVisitor;
-import org.objectweb.asm.TypePath;
+import com.preemptive.dasho.bytecode.asm.ClassResourceLoader;
 
 public abstract class ClassVisitor {
     public final int api;

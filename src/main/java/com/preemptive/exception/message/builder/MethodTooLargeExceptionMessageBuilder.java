@@ -1,7 +1,7 @@
 package com.preemptive.exception.message.builder;
 
-import com.preemptive.dasho.ClassInfo;
-import com.preemptive.dasho.ClassRepository;
+import com.preemptive.dasho.bytecode.model.ClassInfo;
+import com.preemptive.dasho.engine.ClassRepository;
 import com.preemptive.exception.DashOException;
 import java.util.List;
 import org.objectweb.asm.MethodTooLargeException;

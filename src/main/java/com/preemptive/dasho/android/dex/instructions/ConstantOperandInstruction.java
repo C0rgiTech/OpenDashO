@@ -1,0 +1,40 @@
+package com.preemptive.dasho.android.dex.instructions;
+
+import com.preemptive.dasho.support.text.Format;
+import com.preemptive.dasho.annotations.NonNull;
+import com.preemptive.dasho.android.dex.Opcode;
+import com.preemptive.dasho.support.validation.Preconditions2;
+
+public class ConstantOperandInstruction
+extends AbstractInstruction
+implements RegisterShortLiteralInstruction2 {
+    public static final Format OPCODE = Format.Format31i;
+    public final int firstOperand;
+    public final int secondOperand;
+
+    public ConstantOperandInstruction(@NonNull Opcode param1, int param2, int param3) {
+        super(param1);
+        this.firstOperand = Preconditions2.checkRegisterByte(param2);
+        this.secondOperand = param3;
+    }
+
+    @Override
+    public int getRegisterA() {
+        return this.firstOperand;
+    }
+
+    @Override
+    public int getLiteral() {
+        return this.secondOperand;
+    }
+
+    @Override
+    public long getWideLiteral() {
+        return this.secondOperand;
+    }
+
+    @Override
+    public Format getFormat() {
+        return OPCODE;
+    }
+}

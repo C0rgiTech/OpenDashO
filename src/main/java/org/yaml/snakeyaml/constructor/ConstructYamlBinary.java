@@ -1,7 +1,7 @@
 package org.yaml.snakeyaml.constructor;
 
-import com.preemptive.dasho.CharsetEncoder;
-import com.preemptive.dasho.YamlScalarNodeView;
+import com.preemptive.dasho.support.text.CharsetEncoder;
+import com.preemptive.dasho.support.yaml.YamlScalarNodeView;
 import org.yaml.snakeyaml.nodes.Node;
 
 public class ConstructYamlBinary extends AbstractConstruct {

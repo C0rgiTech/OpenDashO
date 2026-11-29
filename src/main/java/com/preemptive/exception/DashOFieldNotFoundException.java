@@ -1,6 +1,5 @@
 package com.preemptive.exception;
 
-import com.preemptive.exception.DashOException;
 
 public class DashOFieldNotFoundException
 extends DashOException {

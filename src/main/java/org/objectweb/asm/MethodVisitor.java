@@ -1,13 +1,7 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.ClassResourceLoader;
-import com.preemptive.dasho.InvokeDynamicEntry;
-import org.objectweb.asm.AnnotationVisitor;
-import org.objectweb.asm.Attribute;
-import org.objectweb.asm.Handle;
-import org.objectweb.asm.Label;
-import org.objectweb.asm.Type;
-import org.objectweb.asm.TypePath;
+import com.preemptive.dasho.bytecode.asm.ClassResourceLoader;
+import com.preemptive.dasho.bytecode.asm.InvokeDynamicEntry;
 
 public abstract class MethodVisitor {
     public final int api;

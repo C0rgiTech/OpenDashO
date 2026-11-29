@@ -1,7 +1,7 @@
 package org.yaml.snakeyaml.resolver;
 
-import com.preemptive.dasho.ResolverTuple;
-import com.preemptive.dasho.YamlNodeKind;
+import com.preemptive.dasho.support.yaml.ResolverTuple;
+import com.preemptive.dasho.support.yaml.YamlNodeKind;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

@@ -1,8 +1,8 @@
 package org.eclipse.jetty.http;
 
-import com.preemptive.dasho.CharArrayTrieMap;
-import com.preemptive.dasho.HeaderMap;
-import com.preemptive.dasho.StringCache;
+import com.preemptive.dasho.support.collections.CharArrayTrieMap;
+import com.preemptive.dasho.support.collections.HeaderMap;
+import com.preemptive.dasho.support.text.StringCache;
 import java.nio.ByteBuffer;
 
 public enum HttpHeader {

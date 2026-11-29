@@ -1,6 +1,6 @@
 package org.eclipse.jetty.util.component;
 
-import com.preemptive.dasho.StringCache;
+import com.preemptive.dasho.support.text.StringCache;
 import java.io.IOException;
 import java.lang.reflect.Array;
 import java.util.Arrays;
@@ -9,10 +9,6 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.stream.Stream;
 import org.eclipse.jetty.util.annotation.ManagedObject;
-import org.eclipse.jetty.util.component.AbstractLifeCycle;
-import org.eclipse.jetty.util.component.Container;
-import org.eclipse.jetty.util.component.ContainerLifeCycle;
-import org.eclipse.jetty.util.component.LifeCycle;
 
 @ManagedObject(value="Dumpable Object")
 public interface Dumpable {

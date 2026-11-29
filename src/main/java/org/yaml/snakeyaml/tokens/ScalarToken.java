@@ -1,8 +1,7 @@
 package org.yaml.snakeyaml.tokens;
 
-import com.preemptive.dasho.ParseErrorLocation;
-import com.preemptive.dasho.YamlDumperOptions;
-import org.yaml.snakeyaml.tokens.Token;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
+import com.preemptive.dasho.support.yaml.YamlDumperOptions;
 
 public final class ScalarToken
 extends Token {

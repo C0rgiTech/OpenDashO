@@ -1,24 +1,6 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.RecordComponentWriter;
-import org.objectweb.asm.AnnotationVisitor;
-import org.objectweb.asm.AnnotationWriter;
-import org.objectweb.asm.Attribute;
-import org.objectweb.asm.AttributeSet;
-import org.objectweb.asm.ByteVector;
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassTooLargeException;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.FieldVisitor;
-import org.objectweb.asm.FieldWriter;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.MethodWriter;
-import org.objectweb.asm.ModuleVisitor;
-import org.objectweb.asm.ModuleWriter;
-import org.objectweb.asm.RecordComponentVisitor;
-import org.objectweb.asm.Symbol;
-import org.objectweb.asm.SymbolTable;
-import org.objectweb.asm.TypePath;
+import com.preemptive.dasho.bytecode.asm.RecordComponentWriter;
 
 public class ClassWriter
 extends ClassVisitor {

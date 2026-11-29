@@ -1,6 +1,6 @@
 package org.eclipse.jetty.io;
 
-import com.preemptive.dasho.NetworkConnection;
+import com.preemptive.dasho.support.http.NetworkConnection;
 import java.io.Closeable;
 
 public class DestroyEndPoint implements Runnable, Closeable {

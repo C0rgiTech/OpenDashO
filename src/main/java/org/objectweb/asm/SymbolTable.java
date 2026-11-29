@@ -1,15 +1,6 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.InvokeDynamicEntry;
-import org.objectweb.asm.ByteVector;
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassWriter;
-import org.objectweb.asm.Handle;
-import org.objectweb.asm.Label;
-import org.objectweb.asm.LabelEntry;
-import org.objectweb.asm.Symbol;
-import org.objectweb.asm.SymbolEntry;
-import org.objectweb.asm.Type;
+import com.preemptive.dasho.bytecode.asm.InvokeDynamicEntry;
 
 public final class SymbolTable {
     public final ClassWriter classWriter;

@@ -1,7 +1,7 @@
 package org.eclipse.jetty.io;
 
-import com.preemptive.dasho.NetworkConnection;
-import com.preemptive.dasho.StreamRedirector;
+import com.preemptive.dasho.support.http.NetworkConnection;
+import com.preemptive.dasho.support.io.StreamRedirector;
 import java.io.Closeable;
 import java.nio.channels.SelectionKey;
 import java.nio.channels.Selector;

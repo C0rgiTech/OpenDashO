@@ -1,6 +1,6 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.ClassResourceLoader;
+import com.preemptive.dasho.bytecode.asm.ClassResourceLoader;
 
 public abstract class ModuleVisitor {
     public final int api;

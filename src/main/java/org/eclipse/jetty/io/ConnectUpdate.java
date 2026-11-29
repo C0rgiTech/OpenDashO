@@ -1,7 +1,7 @@
 package org.eclipse.jetty.io;
 
-import com.preemptive.dasho.ScheduledTaskExecutor;
-import com.preemptive.dasho.StreamRedirector;
+import com.preemptive.dasho.support.http.server.ScheduledTaskExecutor;
+import com.preemptive.dasho.support.io.StreamRedirector;
 import java.net.SocketTimeoutException;
 import java.nio.channels.SelectableChannel;
 import java.nio.channels.Selector;

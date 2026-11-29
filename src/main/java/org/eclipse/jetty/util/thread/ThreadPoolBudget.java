@@ -1,7 +1,7 @@
 package org.eclipse.jetty.util.thread;
 
-import com.preemptive.dasho.Logger;
-import com.preemptive.dasho.ResourceLoader;
+import com.preemptive.dasho.support.logging.Logger;
+import com.preemptive.dasho.support.http.server.ResourceLoader;
 import java.io.Closeable;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
@@ -9,7 +9,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.eclipse.jetty.util.annotation.ManagedAttribute;
 import org.eclipse.jetty.util.annotation.ManagedObject;
-import org.eclipse.jetty.util.thread.ThreadPool;
 
 @ManagedObject
 public class ThreadPoolBudget {

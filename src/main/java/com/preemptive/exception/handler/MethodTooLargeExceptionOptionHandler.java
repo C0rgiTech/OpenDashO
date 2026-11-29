@@ -1,7 +1,7 @@
 package com.preemptive.exception.handler;
 
-import com.preemptive.dasho.InvalidInputException;
-import com.preemptive.dasho.LogPrintStream;
+import com.preemptive.dasho.support.logging.InvalidInputException;
+import com.preemptive.dasho.support.logging.LogPrintStream;
 import com.preemptive.exception.DashOError;
 
 public class MethodTooLargeExceptionOptionHandler {

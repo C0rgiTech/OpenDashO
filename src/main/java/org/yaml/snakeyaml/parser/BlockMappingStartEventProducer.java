@@ -1,6 +1,6 @@
 package org.yaml.snakeyaml.parser;
 
-import com.preemptive.dasho.YamlEventProvider;
+import com.preemptive.dasho.support.yaml.YamlEventProvider;
 import org.yaml.snakeyaml.events.Event;
 
 public class BlockMappingStartEventProducer implements YamlEventProvider {

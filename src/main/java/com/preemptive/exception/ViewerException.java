@@ -1,6 +1,5 @@
 package com.preemptive.exception;
 
-import com.preemptive.exception.DashOException;
 
 public class ViewerException
 extends DashOException {

@@ -1,7 +1,6 @@
 package com.preemptive.exception;
 
-import com.preemptive.dasho.ClassName;
-import com.preemptive.exception.DashOException;
+import com.preemptive.dasho.bytecode.model.ClassName;
 
 public class DashOClassNotFoundException
 extends DashOException {

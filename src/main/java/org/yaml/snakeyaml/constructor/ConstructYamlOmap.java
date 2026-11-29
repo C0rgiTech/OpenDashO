@@ -1,7 +1,7 @@
 package org.yaml.snakeyaml.constructor;
 
-import com.preemptive.dasho.NodeValueHolder;
-import com.preemptive.dasho.YamlSequenceNodeView;
+import com.preemptive.dasho.support.yaml.NodeValueHolder;
+import com.preemptive.dasho.support.yaml.YamlSequenceNodeView;
 import java.util.LinkedHashMap;
 import org.yaml.snakeyaml.nodes.Node;
 

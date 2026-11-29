@@ -1,13 +1,5 @@
 package org.objectweb.asm;
 
-import org.objectweb.asm.AnnotationVisitor;
-import org.objectweb.asm.AnnotationWriter;
-import org.objectweb.asm.Attribute;
-import org.objectweb.asm.AttributeSet;
-import org.objectweb.asm.ByteVector;
-import org.objectweb.asm.FieldVisitor;
-import org.objectweb.asm.SymbolTable;
-import org.objectweb.asm.TypePath;
 
 public final class FieldWriter
 extends FieldVisitor {

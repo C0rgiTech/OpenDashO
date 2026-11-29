@@ -1,23 +1,8 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.ExpandingFrame;
-import com.preemptive.dasho.LabelOffsetNode;
-import com.preemptive.dasho.TryCatchBlock;
-import org.objectweb.asm.AnnotationVisitor;
-import org.objectweb.asm.AnnotationWriter;
-import org.objectweb.asm.Attribute;
-import org.objectweb.asm.AttributeSet;
-import org.objectweb.asm.ByteVector;
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.Frame;
-import org.objectweb.asm.Handle;
-import org.objectweb.asm.Label;
-import org.objectweb.asm.MethodTooLargeException;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Symbol;
-import org.objectweb.asm.SymbolTable;
-import org.objectweb.asm.Type;
-import org.objectweb.asm.TypePath;
+import com.preemptive.dasho.bytecode.asm.ExpandingFrame;
+import com.preemptive.dasho.bytecode.asm.LabelOffsetNode;
+import com.preemptive.dasho.bytecode.asm.TryCatchBlock;
 
 public final class MethodWriter
 extends MethodVisitor {

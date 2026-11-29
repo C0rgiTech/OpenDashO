@@ -1,6 +1,5 @@
 package org.yaml.snakeyaml.constructor;
 
-import org.yaml.snakeyaml.constructor.Construct;
 import org.yaml.snakeyaml.error.YAMLException;
 import org.yaml.snakeyaml.nodes.Node;
 

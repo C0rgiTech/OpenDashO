@@ -1,8 +1,8 @@
 package org.eclipse.jetty.util.security;
 
-import com.preemptive.dasho.Logger;
-import com.preemptive.dasho.ResourceLoader;
-import com.preemptive.dasho.UnusedMarker;
+import com.preemptive.dasho.support.logging.Logger;
+import com.preemptive.dasho.support.http.server.ResourceLoader;
+import com.preemptive.dasho.engine.optimize.UnusedMarker;
 import java.io.Serializable;
 import java.util.ServiceLoader;
 

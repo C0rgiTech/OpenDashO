@@ -2,7 +2,6 @@ package org.eclipse.jetty.io.ssl;
 
 import java.util.EventListener;
 import javax.net.ssl.SSLException;
-import org.eclipse.jetty.io.ssl.Event;
 
 public interface SslHandshakeListener
 extends EventListener {

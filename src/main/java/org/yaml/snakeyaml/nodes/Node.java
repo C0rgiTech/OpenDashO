@@ -1,8 +1,7 @@
 package org.yaml.snakeyaml.nodes;
 
-import com.preemptive.dasho.ParseErrorLocation;
-import com.preemptive.dasho.YamlNodeKind;
-import org.yaml.snakeyaml.nodes.Tags;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
+import com.preemptive.dasho.support.yaml.YamlNodeKind;
 
 public abstract class Node {
     private Tags tag;

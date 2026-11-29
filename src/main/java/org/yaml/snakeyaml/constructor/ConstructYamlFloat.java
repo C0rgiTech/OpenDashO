@@ -1,6 +1,6 @@
 package org.yaml.snakeyaml.constructor;
 
-import com.preemptive.dasho.YamlScalarNodeView;
+import com.preemptive.dasho.support.yaml.YamlScalarNodeView;
 import org.yaml.snakeyaml.nodes.Node;
 
 public class ConstructYamlFloat extends AbstractConstruct {

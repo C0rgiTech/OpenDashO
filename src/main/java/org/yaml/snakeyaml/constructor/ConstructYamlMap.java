@@ -1,6 +1,6 @@
 package org.yaml.snakeyaml.constructor;
 
-import com.preemptive.dasho.NodeValueHolder;
+import com.preemptive.dasho.support.yaml.NodeValueHolder;
 import java.util.Map;
 import org.yaml.snakeyaml.error.YAMLException;
 import org.yaml.snakeyaml.nodes.Node;

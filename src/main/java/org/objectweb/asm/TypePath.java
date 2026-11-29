@@ -1,6 +1,5 @@
 package org.objectweb.asm;
 
-import org.objectweb.asm.ByteVector;
 
 public final class TypePath {
     private final byte[] pathContainer;

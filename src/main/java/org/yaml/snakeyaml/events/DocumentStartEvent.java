@@ -1,9 +1,8 @@
 package org.yaml.snakeyaml.events;
 
-import com.preemptive.dasho.ParseErrorLocation;
-import com.preemptive.dasho.YamlDumperOptions;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
+import com.preemptive.dasho.support.yaml.YamlDumperOptions;
 import java.util.Map;
-import org.yaml.snakeyaml.events.Event;
 
 public final class DocumentStartEvent
 extends Event {

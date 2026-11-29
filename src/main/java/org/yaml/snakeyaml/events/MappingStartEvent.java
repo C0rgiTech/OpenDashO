@@ -1,9 +1,7 @@
 package org.yaml.snakeyaml.events;
 
-import com.preemptive.dasho.ParseErrorLocation;
-import com.preemptive.dasho.YamlDumperOptions;
-import org.yaml.snakeyaml.events.CollectionStartEvent;
-import org.yaml.snakeyaml.events.Event;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
+import com.preemptive.dasho.support.yaml.YamlDumperOptions;
 
 public final class MappingStartEvent
 extends CollectionStartEvent {

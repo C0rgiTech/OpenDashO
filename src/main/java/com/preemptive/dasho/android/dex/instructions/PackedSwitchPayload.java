@@ -1,0 +1,44 @@
+package com.preemptive.dasho.android.dex.instructions;
+
+import com.preemptive.dasho.support.text.Format;
+import com.preemptive.dasho.android.dex.ImmutableList;
+import com.preemptive.dasho.annotations.NonNull;
+import com.preemptive.dasho.android.dex.Opcode;
+import java.util.List;
+import javax.annotation.Nullable;
+
+public class PackedSwitchPayload
+extends AbstractInstruction
+implements ArrayPayloadInstruction {
+    public static final Opcode OPCODE = Opcode.ARRAY_PAYLOAD;
+    public final int firstKey;
+    @NonNull
+    public final List<Number> targets;
+
+    public PackedSwitchPayload(int param1, @Nullable List<Number> param2) {
+        super(OPCODE);
+        this.firstKey = param1;
+        this.targets = param2 == null ? ImmutableList.asList2() : param2;
+    }
+
+    @Override
+    public int getElementWidth() {
+        return this.firstKey;
+    }
+
+    @Override
+    @NonNull
+    public List<Number> getArrayElements() {
+        return this.targets;
+    }
+
+    @Override
+    public int getSize() {
+        return 4 + (this.firstKey * this.targets.size() + 1) / 2;
+    }
+
+    @Override
+    public Format getFormat() {
+        return PackedSwitchPayload.OPCODE.format;
+    }
+}

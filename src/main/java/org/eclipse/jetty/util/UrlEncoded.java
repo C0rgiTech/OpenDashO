@@ -1,14 +1,14 @@
 package org.eclipse.jetty.util;
 
-import com.preemptive.dasho.ExposedByteArrayOutputStream;
-import com.preemptive.dasho.Logger;
-import com.preemptive.dasho.MultiValueMap;
-import com.preemptive.dasho.ResourceLoader;
-import com.preemptive.dasho.StreamRedirector;
-import com.preemptive.dasho.StringBufferWriter;
-import com.preemptive.dasho.StringBuilderWriter;
-import com.preemptive.dasho.TypeNameHelper;
-import com.preemptive.dasho.Utf8Encoder;
+import com.preemptive.dasho.support.io.ExposedByteArrayOutputStream;
+import com.preemptive.dasho.support.logging.Logger;
+import com.preemptive.dasho.support.collections.MultiValueMap;
+import com.preemptive.dasho.support.http.server.ResourceLoader;
+import com.preemptive.dasho.support.io.StreamRedirector;
+import com.preemptive.dasho.support.io.StringBufferWriter;
+import com.preemptive.dasho.support.io.StringBuilderWriter;
+import com.preemptive.dasho.support.reflect.TypeNameHelper;
+import com.preemptive.dasho.bytecode.constantpool.Utf8Encoder;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -351,19 +351,19 @@ implements Cloneable {
       // 00e: goto 02c
       // 011: istore 8
       // 013: goto 016
-      // 016: new com/preemptive/dasho/ExposedByteArrayOutputStream
+      // 016: new com/preemptive/dasho/support/io/ExposedByteArrayOutputStream
       // 019: dup
-      // 01a: invokespecial com/preemptive/dasho/ExposedByteArrayOutputStream.<init> ()V
+      // 01a: invokespecial com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.<init> ()V
       // 01d: astore 9
       // 01f: goto 03a
       // 022: astore 10
       // 024: aload 9
-      // 026: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.close ()V
+      // 026: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.close ()V
       // 029: goto 20f
       // 02c: goto 02f
       // 02f: goto 205
       // 032: aload 9
-      // 034: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.close ()V
+      // 034: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.close ()V
       // 037: goto 1f0
       // 03a: bipush 0
       // 03b: istore 10
@@ -373,7 +373,7 @@ implements Cloneable {
       // 043: lookupswitch 167 4 37 298 38 409 43 206 61 240
       // 06c: aload 9
       // 06e: goto 071
-      // 071: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.size ()I
+      // 071: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.size ()I
       // 074: istore 10
       // 076: iload 10
       // 078: ifne 161
@@ -381,7 +381,7 @@ implements Cloneable {
       // 07e: aload 9
       // 080: goto 083
       // 083: aload 2
-      // 084: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.decodeAsString (Ljava/nio/charset/Charset;)Ljava/lang/String;
+      // 084: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.decodeAsString (Ljava/nio/charset/Charset;)Ljava/lang/String;
       // 087: goto 1b4
       // 08a: aconst_null
       // 08b: goto 08e
@@ -390,23 +390,23 @@ implements Cloneable {
       // 091: astore 7
       // 093: aload 1
       // 094: iload 4
-      // 096: invokestatic org/eclipse/jetty/util/UrlEncoded.checkKeyLimit (Lcom/preemptive/dasho/MultiValueMap;I)V
+      // 096: invokestatic org/eclipse/jetty/util/UrlEncoded.checkKeyLimit (Lcom/preemptive/dasho/support/collections/MultiValueMap;I)V
       // 099: goto 174
       // 09c: ldc ""
       // 09e: goto 1b4
       // 0a1: aload 1
       // 0a2: goto 0a5
       // 0a5: iload 4
-      // 0a7: invokestatic org/eclipse/jetty/util/UrlEncoded.checkKeyLimit (Lcom/preemptive/dasho/MultiValueMap;I)V
+      // 0a7: invokestatic org/eclipse/jetty/util/UrlEncoded.checkKeyLimit (Lcom/preemptive/dasho/support/collections/MultiValueMap;I)V
       // 0aa: goto 032
       // 0ad: aload 9
       // 0af: aload 2
-      // 0b0: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.decodeAsString (Ljava/nio/charset/Charset;)Ljava/lang/String;
+      // 0b0: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.decodeAsString (Ljava/nio/charset/Charset;)Ljava/lang/String;
       // 0b3: astore 7
       // 0b5: goto 0b8
       // 0b8: aload 9
       // 0ba: bipush 0
-      // 0bb: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.setCount (I)V
+      // 0bb: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.setCount (I)V
       // 0be: aload 6
       // 0c0: ifnull 186
       // 0c3: goto 13b
@@ -423,18 +423,18 @@ implements Cloneable {
       // 0dd: iload 12
       // 0df: iload 13
       // 0e1: invokestatic org/eclipse/jetty/util/UrlEncoded.toChar (II)C
-      // 0e4: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.write (I)V
+      // 0e4: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.write (I)V
       // 0e7: goto 174
       // 0ea: aload 9
       // 0ec: goto 0ef
       // 0ef: iload 11
-      // 0f1: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.write (I)V
+      // 0f1: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.write (I)V
       // 0f4: goto 174
       // 0f7: astore 6
       // 0f9: goto 0fc
       // 0fc: aload 9
       // 0fe: bipush 0
-      // 0ff: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.setCount (I)V
+      // 0ff: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.setCount (I)V
       // 102: goto 174
       // 105: istore 12
       // 107: goto 10a
@@ -444,7 +444,7 @@ implements Cloneable {
       // 111: aload 9
       // 113: goto 116
       // 116: bipush 32
-      // 118: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.write (I)V
+      // 118: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.write (I)V
       // 11b: goto 174
       // 11e: iload 10
       // 120: ifle 0a1
@@ -452,7 +452,7 @@ implements Cloneable {
       // 126: aload 9
       // 128: goto 12b
       // 12b: iload 11
-      // 12d: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.write (I)V
+      // 12d: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.write (I)V
       // 130: goto 174
       // 133: aload 6
       // 135: ifnull 06c
@@ -461,7 +461,7 @@ implements Cloneable {
       // 13c: goto 13f
       // 13f: aload 6
       // 141: aload 7
-      // 143: invokevirtual com/preemptive/dasho/MultiValueMap.add (Ljava/lang/String;Ljava/lang/Object;)V
+      // 143: invokevirtual com/preemptive/dasho/support/collections/MultiValueMap.add (Ljava/lang/String;Ljava/lang/Object;)V
       // 146: goto 08a
       // 149: ldc ""
       // 14b: goto 0f7
@@ -475,7 +475,7 @@ implements Cloneable {
       // 161: aload 9
       // 163: goto 166
       // 166: aload 2
-      // 167: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.decodeAsString (Ljava/nio/charset/Charset;)Ljava/lang/String;
+      // 167: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.decodeAsString (Ljava/nio/charset/Charset;)Ljava/lang/String;
       // 16a: goto 0f7
       // 16d: aload 0
       // 16e: invokevirtual java/io/InputStream.read ()I
@@ -494,7 +494,7 @@ implements Cloneable {
       // 18b: goto 156
       // 18e: aload 9
       // 190: goto 193
-      // 193: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.size ()I
+      // 193: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.size ()I
       // 196: istore 10
       // 198: aload 6
       // 19a: ifnull 11e
@@ -503,7 +503,7 @@ implements Cloneable {
       // 1a1: goto 1a4
       // 1a4: aload 7
       // 1a6: ldc ""
-      // 1a8: invokevirtual com/preemptive/dasho/MultiValueMap.add (Ljava/lang/String;Ljava/lang/Object;)V
+      // 1a8: invokevirtual com/preemptive/dasho/support/collections/MultiValueMap.add (Ljava/lang/String;Ljava/lang/Object;)V
       // 1ab: goto 08a
       // 1ae: goto 1b1
       // 1b1: goto 105
@@ -511,23 +511,23 @@ implements Cloneable {
       // 1b6: goto 1b9
       // 1b9: aload 9
       // 1bb: bipush 0
-      // 1bc: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.setCount (I)V
+      // 1bc: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.setCount (I)V
       // 1bf: aload 1
       // 1c0: aload 6
       // 1c2: aload 7
-      // 1c4: invokevirtual com/preemptive/dasho/MultiValueMap.add (Ljava/lang/String;Ljava/lang/Object;)V
+      // 1c4: invokevirtual com/preemptive/dasho/support/collections/MultiValueMap.add (Ljava/lang/String;Ljava/lang/Object;)V
       // 1c7: goto 0a1
       // 1ca: aload 1
       // 1cb: goto 1ce
       // 1ce: aload 9
       // 1d0: aload 2
-      // 1d1: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.decodeAsString (Ljava/nio/charset/Charset;)Ljava/lang/String;
+      // 1d1: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.decodeAsString (Ljava/nio/charset/Charset;)Ljava/lang/String;
       // 1d4: ldc ""
-      // 1d6: invokevirtual com/preemptive/dasho/MultiValueMap.add (Ljava/lang/String;Ljava/lang/Object;)V
+      // 1d6: invokevirtual com/preemptive/dasho/support/collections/MultiValueMap.add (Ljava/lang/String;Ljava/lang/Object;)V
       // 1d9: goto 0a1
       // 1dc: aload 9
       // 1de: goto 1e1
-      // 1e1: invokevirtual com/preemptive/dasho/ExposedByteArrayOutputStream.size ()I
+      // 1e1: invokevirtual com/preemptive/dasho/support/io/ExposedByteArrayOutputStream.size ()I
       // 1e4: istore 10
       // 1e6: iload 10
       // 1e8: ifne 0ad
@@ -557,7 +557,7 @@ implements Cloneable {
       // 21d: aload 1
       // 21e: iload 3
       // 21f: iload 4
-      // 221: invokestatic org/eclipse/jetty/util/UrlEncoded.decodeIso88591 (Ljava/io/InputStream;Lcom/preemptive/dasho/MultiValueMap;II)V
+      // 221: invokestatic org/eclipse/jetty/util/UrlEncoded.decodeIso88591 (Ljava/io/InputStream;Lcom/preemptive/dasho/support/collections/MultiValueMap;II)V
       // 224: return
       // 225: aload 14
       // 227: athrow
@@ -570,7 +570,7 @@ implements Cloneable {
       // 234: aload 1
       // 235: iload 3
       // 236: iload 4
-      // 238: invokestatic org/eclipse/jetty/util/UrlEncoded.decodeUtf16 (Ljava/io/InputStream;Lcom/preemptive/dasho/MultiValueMap;II)V
+      // 238: invokestatic org/eclipse/jetty/util/UrlEncoded.decodeUtf16 (Ljava/io/InputStream;Lcom/preemptive/dasho/support/collections/MultiValueMap;II)V
       // 23b: return
       // 23c: getstatic java/nio/charset/StandardCharsets.UTF_16 Ljava/nio/charset/Charset;
       // 23f: aload 2
@@ -590,7 +590,7 @@ implements Cloneable {
       // 25c: aload 1
       // 25d: iload 3
       // 25e: iload 4
-      // 260: invokestatic org/eclipse/jetty/util/UrlEncoded.decodeUtf8 (Ljava/io/InputStream;Lcom/preemptive/dasho/MultiValueMap;II)V
+      // 260: invokestatic org/eclipse/jetty/util/UrlEncoded.decodeUtf8 (Ljava/io/InputStream;Lcom/preemptive/dasho/support/collections/MultiValueMap;II)V
       // 263: return
       // 264: return
    }

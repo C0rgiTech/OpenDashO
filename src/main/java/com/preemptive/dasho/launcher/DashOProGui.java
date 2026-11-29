@@ -8,10 +8,10 @@
  */
 package com.preemptive.dasho.launcher;
 
-import com.preemptive.dasho.DefaultProductInfo;
-import com.preemptive.dasho.ExceptionReporter;
-import com.preemptive.dasho.MainWindow;
-import com.preemptive.dasho.ProductInfo;
+import com.preemptive.dasho.app.licensing.DefaultProductInfo;
+import com.preemptive.dasho.app.analytics.ExceptionReporter;
+import com.preemptive.dasho.gui.panels.MainWindow;
+import com.preemptive.dasho.app.licensing.ProductInfo;
 
 public class DashOProGui {
     private static final ProductInfo productInfo = new DefaultProductInfo();

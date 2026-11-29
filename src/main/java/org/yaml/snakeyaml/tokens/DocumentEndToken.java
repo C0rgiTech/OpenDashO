@@ -1,7 +1,6 @@
 package org.yaml.snakeyaml.tokens;
 
-import com.preemptive.dasho.ParseErrorLocation;
-import org.yaml.snakeyaml.tokens.Token;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
 
 public final class DocumentEndToken
 extends Token {

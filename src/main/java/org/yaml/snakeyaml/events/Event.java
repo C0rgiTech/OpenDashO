@@ -1,6 +1,6 @@
 package org.yaml.snakeyaml.events;
 
-import com.preemptive.dasho.ParseErrorLocation;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
 
 public abstract class Event {
     private final ParseErrorLocation startMark;

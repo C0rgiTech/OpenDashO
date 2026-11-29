@@ -12,7 +12,12 @@
   <output>
     <jar path="hello-obf.jar"/>
   </output>
-  <rename obfuscate="true"/>
-  <controlflow name="default" enabled="true"/>
-  <stringencrypt name="default" enabled="true"/>
+  <renaming option="on">
+    <class-options rename="true"/>
+    <member-options keeppublics="false"/>
+  </renaming>
+  <controlflow option="on" blockSplitting="on" jumbling="on" tryCatch="on"/>
+  <stringencrypt option="on">
+    <seOutput path="hello-strings.map"/>
+  </stringencrypt>
 </dasho>

@@ -1,7 +1,6 @@
 package com.preemptive.exception;
 
-import com.preemptive.dasho.HtmlTextUtils;
-import com.preemptive.exception.DashOError;
+import com.preemptive.dasho.support.text.HtmlTextUtils;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 

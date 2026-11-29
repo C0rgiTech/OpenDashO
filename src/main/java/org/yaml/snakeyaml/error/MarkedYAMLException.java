@@ -1,7 +1,6 @@
 package org.yaml.snakeyaml.error;
 
-import com.preemptive.dasho.ParseErrorLocation;
-import org.yaml.snakeyaml.error.YAMLException;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
 
 public class MarkedYAMLException
 extends YAMLException {

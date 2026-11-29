@@ -1,0 +1,13 @@
+package com.preemptive.dasho.annotations;
+
+import com.preemptive.dasho.project.rules.TriStateOption;
+import java.lang.annotation.Documented;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Documented
+@MetaAnnotationType
+@Retention(value=RetentionPolicy.RUNTIME)
+public @interface NonNull {
+    public TriStateOption when() default TriStateOption.ALWAYS;
+}

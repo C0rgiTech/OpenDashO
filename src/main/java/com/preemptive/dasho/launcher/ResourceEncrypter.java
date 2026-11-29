@@ -8,9 +8,9 @@
  */
 package com.preemptive.dasho.launcher;
 
-import com.preemptive.dasho.DashOLegacyProductInfo;
-import com.preemptive.dasho.ProductInfo;
-import com.preemptive.dasho.ResourceEncryptor;
+import com.preemptive.dasho.app.licensing.DashOLegacyProductInfo;
+import com.preemptive.dasho.app.licensing.ProductInfo;
+import com.preemptive.dasho.engine.resources.ResourceEncryptor;
 
 public class ResourceEncrypter {
     private static final ProductInfo PRODUCT_INFO = new DashOLegacyProductInfo();

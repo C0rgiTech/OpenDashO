@@ -1,6 +1,6 @@
 package org.eclipse.jetty.io;
 
-import com.preemptive.dasho.StreamRedirector;
+import com.preemptive.dasho.support.io.StreamRedirector;
 import java.nio.channels.SelectionKey;
 
 public final class CreateEndPoint implements Runnable {

@@ -1,7 +1,7 @@
 package org.yaml.snakeyaml.parser;
 
-import com.preemptive.dasho.ParseErrorLocation;
-import com.preemptive.dasho.YamlEventProvider;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
+import com.preemptive.dasho.support.yaml.YamlEventProvider;
 import org.yaml.snakeyaml.events.Event;
 import org.yaml.snakeyaml.events.SequenceEndEvent;
 import org.yaml.snakeyaml.tokens.BlockEntryToken;

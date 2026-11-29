@@ -1,15 +1,15 @@
 package org.eclipse.jetty.io;
 
-import com.preemptive.dasho.ChunkedStream;
-import com.preemptive.dasho.DumpRecord;
-import com.preemptive.dasho.DurationStatistics;
-import com.preemptive.dasho.Logger;
-import com.preemptive.dasho.NetworkConnection;
-import com.preemptive.dasho.ResourceLoader;
-import com.preemptive.dasho.ScheduledExecutorScheduler;
-import com.preemptive.dasho.SelectorManager;
-import com.preemptive.dasho.ShutdownRegistry;
-import com.preemptive.dasho.StreamRedirector;
+import com.preemptive.dasho.support.http.ChunkedStream;
+import com.preemptive.dasho.support.http.server.DumpRecord;
+import com.preemptive.dasho.support.logging.DurationStatistics;
+import com.preemptive.dasho.support.logging.Logger;
+import com.preemptive.dasho.support.http.NetworkConnection;
+import com.preemptive.dasho.support.http.server.ResourceLoader;
+import com.preemptive.dasho.support.http.server.ScheduledExecutorScheduler;
+import com.preemptive.dasho.support.http.server.SelectorManager;
+import com.preemptive.dasho.support.concurrent.ShutdownRegistry;
+import com.preemptive.dasho.support.io.StreamRedirector;
 import java.io.Closeable;
 import java.io.IOException;
 import java.net.ConnectException;
@@ -30,19 +30,9 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import org.eclipse.jetty.io.CloseSelectorUpdate;
-import org.eclipse.jetty.io.ConnectUpdate;
-import org.eclipse.jetty.io.CreateEndPoint;
-import org.eclipse.jetty.io.DestroyEndPoint;
-import org.eclipse.jetty.io.DestroySelectorUpdate;
-import org.eclipse.jetty.io.DumpKeysUpdate;
-import org.eclipse.jetty.io.Selectable;
-import org.eclipse.jetty.io.SelectingUpdate;
-import org.eclipse.jetty.io.SelectorRunner;
-import org.eclipse.jetty.io.SelectorUpdate;
 import org.eclipse.jetty.util.component.ContainerLifeCycle;
 import org.eclipse.jetty.util.component.Dumpable;
-import com.preemptive.dasho.ConnectionPoolProxy;
+import com.preemptive.dasho.support.http.ConnectionPoolProxy;
 
 public class ManagedSelector
 extends ContainerLifeCycle

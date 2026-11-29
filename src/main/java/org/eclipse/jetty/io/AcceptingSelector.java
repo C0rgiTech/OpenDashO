@@ -1,6 +1,6 @@
 package org.eclipse.jetty.io;
 
-import com.preemptive.dasho.StreamRedirector;
+import com.preemptive.dasho.support.io.StreamRedirector;
 import java.io.Closeable;
 import java.io.IOException;
 import java.nio.channels.SelectableChannel;

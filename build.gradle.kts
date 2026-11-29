@@ -76,6 +76,10 @@ val fatJar by tasks.registering(Jar::class) {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest.from(tasks.jar.get().manifest)
     from(sourceSets.main.get().output)
+    from("libs") {
+        include("shelflife-java.jar", "shelflife-android.jar", "bootstrap-runtime.jar", "DecryptLib.jar")
+        into("META-INF/opendasho/runtime")
+    }
     dependsOn(configurations.runtimeClasspath)
     from({
         configurations.runtimeClasspath.get()

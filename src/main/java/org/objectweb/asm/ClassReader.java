@@ -1,19 +1,10 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.InvokeDynamicEntry;
-import com.preemptive.dasho.MethodVisitorState;
+import com.preemptive.dasho.bytecode.asm.InvokeDynamicEntry;
+import com.preemptive.dasho.bytecode.asm.MethodVisitorState;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import org.objectweb.asm.AnnotationVisitor;
-import org.objectweb.asm.Attribute;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.Handle;
-import org.objectweb.asm.Label;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.MethodWriter;
-import org.objectweb.asm.Type;
-import org.objectweb.asm.TypePath;
 
 public class ClassReader {
     @Deprecated

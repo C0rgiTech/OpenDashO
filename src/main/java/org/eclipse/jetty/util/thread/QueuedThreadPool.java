@@ -1,13 +1,13 @@
 package org.eclipse.jetty.util.thread;
 
-import com.preemptive.dasho.BlockingQueueAdapter;
-import com.preemptive.dasho.DumpRecord;
-import com.preemptive.dasho.Logger;
-import com.preemptive.dasho.PackedIntCounter;
-import com.preemptive.dasho.PrivilegedThreadStarter;
-import com.preemptive.dasho.ReservedThreadExecutor;
-import com.preemptive.dasho.ResourceLoader;
-import com.preemptive.dasho.StringCache;
+import com.preemptive.dasho.support.concurrent.BlockingQueueAdapter;
+import com.preemptive.dasho.support.http.server.DumpRecord;
+import com.preemptive.dasho.support.logging.Logger;
+import com.preemptive.dasho.support.logging.PackedIntCounter;
+import com.preemptive.dasho.support.concurrent.PrivilegedThreadStarter;
+import com.preemptive.dasho.support.http.server.ReservedThreadExecutor;
+import com.preemptive.dasho.support.http.server.ResourceLoader;
+import com.preemptive.dasho.support.text.StringCache;
 import java.io.Closeable;
 import java.io.IOException;
 import java.lang.invoke.LambdaMetafactory;
@@ -25,10 +25,6 @@ import org.eclipse.jetty.util.annotation.ManagedObject;
 import org.eclipse.jetty.util.annotation.Name;
 import org.eclipse.jetty.util.component.ContainerLifeCycle;
 import org.eclipse.jetty.util.component.Dumpable;
-import org.eclipse.jetty.util.thread.ThreadPool;
-import org.eclipse.jetty.util.thread.ThreadPoolBudget;
-import org.eclipse.jetty.util.thread.ThreadPoolRunner;
-import org.eclipse.jetty.util.thread.TryExecutor;
 
 @ManagedObject(value="A thread pool")
 public class QueuedThreadPool

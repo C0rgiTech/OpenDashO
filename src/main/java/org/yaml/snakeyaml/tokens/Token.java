@@ -1,6 +1,6 @@
 package org.yaml.snakeyaml.tokens;
 
-import com.preemptive.dasho.ParseErrorLocation;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
 import org.yaml.snakeyaml.error.YAMLException;
 
 public abstract class Token {

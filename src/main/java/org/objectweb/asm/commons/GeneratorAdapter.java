@@ -1,13 +1,11 @@
 package org.objectweb.asm.commons;
 
-import com.preemptive.dasho.InstructionBuilder;
+import com.preemptive.dasho.android.dex.InstructionBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Type;
-import org.objectweb.asm.commons.LocalVariablesSorter;
-import org.objectweb.asm.commons.Method;
 
 public class GeneratorAdapter
 extends LocalVariablesSorter {

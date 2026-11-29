@@ -8,12 +8,12 @@
  */
 package com.preemptive.dasho.launcher;
 
-import com.preemptive.dasho.JavaCompatibilityChecker;
-import com.preemptive.dasho.LicenseFile;
-import com.preemptive.dasho.LogPrintStream;
-import com.preemptive.dasho.ShelfLifeKeyReader;
-import com.preemptive.dasho.ShelfLifeToken;
-import com.preemptive.dasho.TokenGeneratorOptions;
+import com.preemptive.dasho.gui.controls.JavaCompatibilityChecker;
+import com.preemptive.dasho.app.licensing.LicenseFile;
+import com.preemptive.dasho.support.logging.LogPrintStream;
+import com.preemptive.dasho.engine.protection.ShelfLifeKeyReader;
+import com.preemptive.dasho.engine.protection.ShelfLifeToken;
+import com.preemptive.dasho.project.rules.TokenGeneratorOptions;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;

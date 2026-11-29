@@ -8,10 +8,10 @@
  */
 package com.preemptive.dasho.launcher;
 
-import com.preemptive.dasho.DashOProductInfo;
-import com.preemptive.dasho.ExceptionReporter;
-import com.preemptive.dasho.PreMarkTool;
-import com.preemptive.dasho.ProductInfo;
+import com.preemptive.dasho.app.licensing.DashOProductInfo;
+import com.preemptive.dasho.app.analytics.ExceptionReporter;
+import com.preemptive.dasho.engine.watermark.PreMarkTool;
+import com.preemptive.dasho.app.licensing.ProductInfo;
 import com.preemptive.exception.DashOException;
 
 public class Watermarker {

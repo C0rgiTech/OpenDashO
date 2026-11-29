@@ -1,12 +1,6 @@
 package org.objectweb.asm;
 
-import com.preemptive.dasho.OpcodeWriter;
-import org.objectweb.asm.AnnotationVisitor;
-import org.objectweb.asm.ByteVector;
-import org.objectweb.asm.Symbol;
-import org.objectweb.asm.SymbolTable;
-import org.objectweb.asm.Type;
-import org.objectweb.asm.TypePath;
+import com.preemptive.dasho.android.dex.OpcodeWriter;
 
 public final class AnnotationWriter
 extends AnnotationVisitor {

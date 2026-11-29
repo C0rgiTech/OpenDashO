@@ -1,6 +1,5 @@
 package com.preemptive.exception;
 
-import com.preemptive.exception.DashOError;
 
 public class JsonParserException
 extends DashOError {

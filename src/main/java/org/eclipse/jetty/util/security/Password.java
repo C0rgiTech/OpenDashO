@@ -1,8 +1,7 @@
 package org.eclipse.jetty.util.security;
 
-import com.preemptive.dasho.Logger;
-import com.preemptive.dasho.ResourceLoader;
-import org.eclipse.jetty.util.security.Credential;
+import com.preemptive.dasho.support.logging.Logger;
+import com.preemptive.dasho.support.http.server.ResourceLoader;
 
 public class Password
 extends Credential {

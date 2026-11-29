@@ -1,6 +1,6 @@
 package org.yaml.snakeyaml.constructor;
 
-import com.preemptive.dasho.YamlSequenceNodeView;
+import com.preemptive.dasho.support.yaml.YamlSequenceNodeView;
 import java.util.Collection;
 import java.util.List;
 import org.yaml.snakeyaml.error.YAMLException;

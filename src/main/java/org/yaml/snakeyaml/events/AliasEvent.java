@@ -1,8 +1,6 @@
 package org.yaml.snakeyaml.events;
 
-import com.preemptive.dasho.ParseErrorLocation;
-import org.yaml.snakeyaml.events.Event;
-import org.yaml.snakeyaml.events.NodeEvent;
+import com.preemptive.dasho.support.logging.ParseErrorLocation;
 
 public final class AliasEvent
 extends NodeEvent {

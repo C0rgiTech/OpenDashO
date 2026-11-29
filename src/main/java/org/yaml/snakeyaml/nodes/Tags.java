@@ -1,6 +1,6 @@
 package org.yaml.snakeyaml.nodes;
 
-import com.preemptive.dasho.UriCodec;
+import com.preemptive.dasho.support.http.UriCodec;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;

@@ -1,6 +1,6 @@
 package org.yaml.snakeyaml.constructor;
 
-import com.preemptive.dasho.YamlScalarNodeView;
+import com.preemptive.dasho.support.yaml.YamlScalarNodeView;
 import java.util.Calendar;
 import java.util.TimeZone;
 import org.yaml.snakeyaml.error.YAMLException;

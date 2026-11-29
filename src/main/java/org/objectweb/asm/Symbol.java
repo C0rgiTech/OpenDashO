@@ -1,6 +1,5 @@
 package org.objectweb.asm;
 
-import org.objectweb.asm.Type;
 
 public abstract class Symbol {
     public final int index;
