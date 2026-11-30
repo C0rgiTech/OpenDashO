@@ -5,9 +5,9 @@
 # OpenDashO
 
 **A source-level reconstruction of a very expensive Java obfuscator.**
-Now with 100% more Gradle and 0% more phone-home licensing server.
+Now with 100% more Maven and 0% more phone-home licensing server.
 
-[![Gradle](https://img.shields.io/badge/build-gradle--ready-02303A?logo=gradle&logoColor=white)](#build-it-in-two-commands)
+[![Maven](https://img.shields.io/badge/build-maven--ready-C71A36?logo=apachemaven&logoColor=white)](#build-it-in-two-commands)
 [![Java](https://img.shields.io/badge/java-17-orange?logo=openjdk&logoColor=white)](#build-it-in-two-commands)
 [![License server](https://img.shields.io/badge/license%20server-not%20invited-critical)](#the-license-thing)
 [![Strings](https://img.shields.io/badge/your%20strings-now%20unreadable-blueviolet)](#what-actually-works)
@@ -56,23 +56,28 @@ printing a licence banner it no longer needs.
 
 ## Build it in two commands
 
-Requirements: **JDK 17** and a Gradle that can see the `libs/` folder (everything is vendored — no Maven, no network, no prayer circle).
+Requirements: **JDK 17** and **Maven 3.6+**. Every dependency is vendored under `libs/`
+and wired in as a `system`-scope dependency, so the build needs no repository, no network
+and no prayer circle.
 
 ```bash
-./gradlew build          # produces build/libs/OpenDashO-12.9.0.jar
-./gradlew fatJar         # produces build/libs/OpenDashO-12.9.0-all.jar  <-- the fun one
+./mvnw package  # target/OpenDashO-12.9.0.jar        the library jar
+                # target/OpenDashO-12.9.0-all.jar    <-- the fun one, self-contained
+                # target/OpenDashO-12.9.0-sources.jar
+                # target/OpenDashO-12.9.0-dist.zip   bin/ + lib/ layout, unzips into something runnable
 ```
 
-Or open the folder in IntelliJ IDEA, press *Build*, and act surprised when it works.
-(Yes, there is a Gradle wrapper. Yes, it needs the internet the first time. Yes, the
-`-all` jar is the one you want if you plan to leave the house.)
+`./mvnw exec:java` runs the launcher straight out of `target/classes`; `./mvnw clean` wipes
+`target/`. Or open the folder in IntelliJ IDEA, let it import the POM, press *Build*, and
+act surprised when it works. (Yes, there is a Maven wrapper. Yes, it needs the internet the
+first time. Yes, the `-all` jar is the one you want if you plan to leave the house.)
 
 ## Run it
 
 ```bash
-java -jar build/libs/OpenDashO-12.9.0-all.jar --help
-java -jar build/libs/OpenDashO-12.9.0-all.jar --file-version      # 11.3.0
-java -jar build/libs/OpenDashO-12.9.0-all.jar -e demo/hello.dox   # obfuscate something
+java -jar target/OpenDashO-12.9.0-all.jar --help
+java -jar target/OpenDashO-12.9.0-all.jar --file-version      # 11.3.0
+java -jar target/OpenDashO-12.9.0-all.jar -e demo/hello.dox   # obfuscate something
 ```
 
 `demo/` contains a three-method program and a `.dox` project file. Point `JDKHome` at
@@ -108,7 +113,7 @@ Nothing says "job security" like a JAR whose stack traces are named `a.b.c`.
 4. Rewrite the 48 stub methods that no decompiler could resurrect.
 5. Patch the constant-pool bookkeeping until the emitted bytecode stops making the verifier
    file complaints.
-6. Add a Gradle build, a splash screen, and this README.
+6. Add a Maven build, a splash screen, and this README.
 7. Wire the Setup Wizard back up: the rebuild had grown a method that overrode a `final`
    method of the NetBeans wizard API, plus 21 compile-only stubs that shadowed classes the
    jar already ships. The wizard died before it drew a single pixel. Both are gone now.
@@ -194,6 +199,6 @@ No warranty. No support. No idea what happens on Java 8.
 
 <img src="docs/opendasho-logo.jpg" alt="OpenDashO" width="220"/>
 
-<sub>Built with Gradle, javap, and an unreasonable amount of patience.</sub>
+<sub>Built with Maven, javap, and an unreasonable amount of patience.</sub>
 
 </div>

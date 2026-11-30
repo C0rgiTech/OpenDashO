@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Self-contained jar: project classes + resources, every vendored dependency
+  unpacked at the root, plus the runtime jars the obfuscated payload loads
+  through META-INF/opendasho/runtime. Duplicate entries keep the first copy
+  (Gradle's DuplicatesStrategy.EXCLUDE); signature files are dropped because
+  the unpacked classes no longer match the original signatures.
+
+  The vendored dependencies carry system scope in the POM, so the dependency
+  set below selects exactly those jars.
+-->
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.1.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.1.0 https://maven.apache.org/xsd/assembly-2.1.0.xsd">
+  <id>all</id>
+  <formats>
+    <format>jar</format>
+  </formats>
+  <includeBaseDirectory>false</includeBaseDirectory>
+
+  <fileSets>
+    <fileSet>
+      <directory>${project.build.outputDirectory}</directory>
+      <outputDirectory>/</outputDirectory>
+      <excludes>
+        <exclude>META-INF/*.SF</exclude>
+        <exclude>META-INF/*.RSA</exclude>
+        <exclude>META-INF/*.DSA</exclude>
+        <exclude>META-INF/*.EC</exclude>
+      </excludes>
+    </fileSet>
+
+    <fileSet>
+      <directory>${project.basedir}/libs</directory>
+      <outputDirectory>META-INF/opendasho/runtime</outputDirectory>
+      <includes>
+        <include>shelflife-java.jar</include>
+        <include>shelflife-android.jar</include>
+        <include>bootstrap-runtime.jar</include>
+        <include>DecryptLib.jar</include>
+      </includes>
+    </fileSet>
+  </fileSets>
+
+  <dependencySets>
+    <dependencySet>
+      <outputDirectory>/</outputDirectory>
+      <useProjectArtifact>false</useProjectArtifact>
+      <useTransitiveDependencies>false</useTransitiveDependencies>
+      <unpack>true</unpack>
+      <scope>system</scope>
+      <unpackOptions>
+        <excludes>
+          <exclude>META-INF/*.SF</exclude>
+          <exclude>META-INF/*.RSA</exclude>
+          <exclude>META-INF/*.DSA</exclude>
+          <exclude>META-INF/*.EC</exclude>
+        </excludes>
+      </unpackOptions>
+    </dependencySet>
+  </dependencySets>
+
+</assembly>

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.c0rgitech</groupId>
+  <artifactId>OpenDashO</artifactId>
+  <version>12.9.0</version>
+  <packaging>jar</packaging>
+
+  <name>OpenDashO</name>
+  <description>Reconstruction of the DashO 12.9.0 obfuscator, rebuilt from the shipped bytecode.</description>
+
+  <!--
+    Layout
+
+      src/main/java        the reconstructed DashO tree (packages untouched)
+      src/main/resources   assets lifted out of the original jar (xsd, docs, images)
+      src/stubs/java       compile-only shims: com.apple.eawt (macOS hooks) and
+                           @Nullable shims. They are compiled to a separate output
+                           directory, put on the compile classpath only, and are
+                           never packaged. The real annotation classes ship in
+                           libs/dasho-annotations.jar.
+
+    Dependencies
+
+      The vendor distribution ships its runtime dependencies as loose jars under
+      libs/. They are declared with system scope so the build works completely
+      offline from a fresh clone: no repository, no install step, no network.
+  -->
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <maven.javadoc.failOnError>false</maven.javadoc.failOnError>
+    <vendor.libs>${project.basedir}/libs</vendor.libs>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>bootstrap-runtime</artifactId><version>1.0</version>
+      <scope>system</scope><systemPath>${vendor.libs}/bootstrap-runtime.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>commons-codec</artifactId><version>1.15</version>
+      <scope>system</scope><systemPath>${vendor.libs}/commons-codec-1.15.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>dasho-annotations</artifactId><version>1.0</version>
+      <scope>system</scope><systemPath>${vendor.libs}/dasho-annotations.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>DecryptLib</artifactId><version>1.0</version>
+      <scope>system</scope><systemPath>${vendor.libs}/DecryptLib.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>doxfile</artifactId><version>1.0</version>
+      <scope>system</scope><systemPath>${vendor.libs}/doxfile.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>error_prone_annotations</artifactId><version>2.24.1</version>
+      <scope>system</scope><systemPath>${vendor.libs}/error_prone_annotations-2.24.1.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>groovy</artifactId><version>3.0.13</version>
+      <scope>system</scope><systemPath>${vendor.libs}/groovy-3.0.13.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>javax.activation</artifactId><version>1.2.0</version>
+      <scope>system</scope><systemPath>${vendor.libs}/javax.activation-1.2.0.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>javax.activation-api</artifactId><version>1.2.0</version>
+      <scope>system</scope><systemPath>${vendor.libs}/javax.activation-api-1.2.0.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>javax.annotation-api</artifactId><version>1.3.2</version>
+      <scope>system</scope><systemPath>${vendor.libs}/javax.annotation-api-1.3.2.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>javax.servlet-api</artifactId><version>3.1.0</version>
+      <scope>system</scope><systemPath>${vendor.libs}/javax.servlet-api-3.1.0.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>jaxb-api</artifactId><version>2.3.1</version>
+      <scope>system</scope><systemPath>${vendor.libs}/jaxb-api-2.3.1.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>jaxb-core</artifactId><version>2.3.0.1</version>
+      <scope>system</scope><systemPath>${vendor.libs}/jaxb-core-2.3.0.1.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>jaxb-impl</artifactId><version>2.3.2</version>
+      <scope>system</scope><systemPath>${vendor.libs}/jaxb-impl-2.3.2.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>jsr305</artifactId><version>3.0.2</version>
+      <scope>system</scope><systemPath>${vendor.libs}/jsr305-3.0.2.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>shelflife-java</artifactId><version>1.0</version>
+      <scope>system</scope><systemPath>${vendor.libs}/shelflife-java.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>local.vendored</groupId><artifactId>wizard</artifactId><version>20140514</version>
+      <scope>system</scope><systemPath>${vendor.libs}/wizard-20140514.jar</systemPath>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <encoding>UTF-8</encoding>
+          <!--
+            The compile-only stubs sit on javac's sourcepath instead of the
+            classpath, and -implicit:none keeps javac from emitting class files
+            for them. They are visible while src/main/java compiles but never
+            end up in target/classes or in the jar.
+          -->
+          <compilerArgs>
+            <arg>-nowarn</arg>
+            <arg>-proc:none</arg>
+            <arg>-sourcepath</arg>
+            <arg>${project.basedir}/src/stubs/java${path.separator}${project.build.sourceDirectory}</arg>
+            <arg>-implicit:none</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <archive>
+            <!-- Gradle's jar task adds no META-INF/maven descriptor; match it. -->
+            <addMavenDescriptor>false</addMavenDescriptor>
+            <manifest>
+              <mainClass>com.preemptive.dasho.launcher.DashOPro</mainClass>
+            </manifest>
+            <manifestEntries>
+              <Implementation-Title>DashO</Implementation-Title>
+              <Implementation-Version>${project.version}</Implementation-Version>
+              <Implementation-Vendor>OpenDashO</Implementation-Vendor>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <phase>package</phase>
+            <goals>
+              <goal>jar-no-fork</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- OpenDashO-12.9.0-all.jar: classes + resources + every vendored dependency -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.7.1</version>
+        <executions>
+          <execution>
+            <id>fat-jar</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+            <configuration>
+              <descriptors>
+                <descriptor>src/assembly/fatjar.xml</descriptor>
+              </descriptors>
+              <appendAssemblyId>true</appendAssemblyId>
+              <archive>
+                <manifest>
+                  <mainClass>com.preemptive.dasho.launcher.DashOPro</mainClass>
+                </manifest>
+                <manifestEntries>
+                  <Implementation-Title>DashO</Implementation-Title>
+                  <Implementation-Version>${project.version}</Implementation-Version>
+                  <Implementation-Vendor>OpenDashO</Implementation-Vendor>
+                </manifestEntries>
+              </archive>
+            </configuration>
+          </execution>
+          <execution>
+            <id>dist</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+            <configuration>
+              <descriptors>
+                <descriptor>src/assembly/dist.xml</descriptor>
+              </descriptors>
+              <appendAssemblyId>true</appendAssemblyId>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!--
+        `mvn exec:java` runs the launcher from target/classes. classpathScope
+        has to be compile: the default "runtime" filter drops the system-scoped
+        vendored jars, and the launcher needs them.
+      -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.1</version>
+        <configuration>
+          <mainClass>com.preemptive.dasho.launcher.DashOPro</mainClass>
+          <classpathScope>compile</classpathScope>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

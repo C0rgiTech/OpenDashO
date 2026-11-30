@@ -1,0 +1,22 @@
+#!/bin/sh
+# OpenDashO launcher - run the reconstructed DashO 12.9.0 runtime.
+set -e
+
+PRG="$0"
+while [ -h "$PRG" ]; do
+  ls=$(ls -ld "$PRG")
+  link=$(expr "$ls" : '.*-> \(.*\)$')
+  case "$link" in
+    /*) PRG="$link" ;;
+    *)  PRG=$(dirname "$PRG")/"$link" ;;
+  esac
+done
+APP_HOME=$(cd "$(dirname "$PRG")/.." && pwd)
+
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+  JAVA="$JAVA_HOME/bin/java"
+else
+  JAVA=java
+fi
+
+exec "$JAVA" ${OPEN_DASHO_OPTS:-} -cp "$APP_HOME/lib/*" com.preemptive.dasho.launcher.DashOPro "$@"
