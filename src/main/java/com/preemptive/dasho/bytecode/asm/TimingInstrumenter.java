@@ -51,13 +51,13 @@ extends ClassTransformer2 {
         public void onMethodEnter() {
             this.invokeStatic(Type.getType("Ljava/lang/System;"), new Method("currentTimeMillis", Type.LONG_TYPE, EMPTY_TYPES));
             this.pushLong(this.timerMethodHandle);
-            this.delegate.visitVarInsn(148);
+            this.delegate.visitInsn(148);
             this.delegate.visitJumpInsn(155, this.timerStartLabel);
             this.pushConstant(Type.getType("Ljava/lang/RuntimeException;"));
             this.dup();
             this.delegate.visitLdcInsn(this.timerFieldName);
             this.invokeConstructor(Type.getType("Ljava/lang/RuntimeException;"), new Method("<init>", Type.VOID_TYPE, MAIN_ARGUMENT_TYPES));
-            this.delegate.visitVarInsn(191);
+            this.delegate.visitInsn(191);
             TimedMethodVisitor timedMethodVisitor = this;
             timedMethodVisitor.visitLabel(timedMethodVisitor.timerStartLabel);
         }
@@ -111,7 +111,7 @@ extends ClassTransformer2 {
 
         private final void visitClinit() {
             MethodVisitor v1 = this.visitMethod(8, "<clinit>", "()V", null, new String[0]);
-            v1.visitVarInsn(177);
+            v1.visitInsn(177);
             v1.visitMaxs(0, 0);
             v1.visitMaxs();
             v1.endMethod();

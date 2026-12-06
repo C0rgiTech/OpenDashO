@@ -292,7 +292,7 @@ extends MethodVisitor {
       }
    }
 
-    public void visitVarInsn(int param1) {
+    public void visitInsn(int param1) {
         this.currentBytecodeOffset = this.code.length;
         this.code.putByte(param1);
         if (this.currentBasicBlock == null) return;

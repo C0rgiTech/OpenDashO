@@ -49,7 +49,7 @@ extends LocalVariablesSorter {
 
     public void pushInt(int param1) {
         if (param1 >= -1 && param1 <= 5) {
-            this.delegate.visitVarInsn(3 + param1);
+            this.delegate.visitInsn(3 + param1);
             return;
         }
         if (param1 >= -128 && param1 <= 127) {
@@ -68,13 +68,13 @@ extends LocalVariablesSorter {
             this.delegate.visitLdcInsn(param1);
             return;
         }
-        this.delegate.visitVarInsn(9 + (int)param1);
+        this.delegate.visitInsn(9 + (int)param1);
     }
 
     public void pushDouble(double param1) {
         long v3 = Double.doubleToLongBits(param1);
         if (v3 == 0L || v3 == 0x3FF0000000000000L) {
-            this.delegate.visitVarInsn(14 + (int)param1);
+            this.delegate.visitInsn(14 + (int)param1);
         } else {
             this.delegate.visitLdcInsn(param1);
         }
@@ -82,7 +82,7 @@ extends LocalVariablesSorter {
 
     public void pushString(String param1) {
         if (param1 == null) {
-            this.delegate.visitVarInsn(1);
+            this.delegate.visitInsn(1);
             return;
         }
         this.delegate.visitLdcInsn(param1);
@@ -90,7 +90,7 @@ extends LocalVariablesSorter {
 
     public void push(Type param1) {
         if (param1 == null) {
-            this.delegate.visitVarInsn(1);
+            this.delegate.visitInsn(1);
             return;
         }
         switch (param1.getEffectiveSort()) {
@@ -173,47 +173,47 @@ extends LocalVariablesSorter {
     }
 
     public void putField(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(46));
+        this.delegate.visitInsn(param1.getOpcode(46));
     }
 
     public void checkCast(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(79));
+        this.delegate.visitInsn(param1.getOpcode(79));
     }
 
     public void monitorEnter() {
-        this.delegate.visitVarInsn(87);
+        this.delegate.visitInsn(87);
     }
 
     public void monitorExit() {
-        this.delegate.visitVarInsn(88);
+        this.delegate.visitInsn(88);
     }
 
     public void arrayLength() {
-        this.delegate.visitVarInsn(89);
+        this.delegate.visitInsn(89);
     }
 
     public void returnValue() {
-        this.delegate.visitVarInsn(92);
+        this.delegate.visitInsn(92);
     }
 
     public void athrow() {
-        this.delegate.visitVarInsn(90);
+        this.delegate.visitInsn(90);
     }
 
     public void endMethod() {
-        this.delegate.visitVarInsn(91);
+        this.delegate.visitInsn(91);
     }
 
     public void goTo() {
-        this.delegate.visitVarInsn(93);
+        this.delegate.visitInsn(93);
     }
 
     public void nop() {
-        this.delegate.visitVarInsn(94);
+        this.delegate.visitInsn(94);
     }
 
     public void swap() {
-        this.delegate.visitVarInsn(95);
+        this.delegate.visitInsn(95);
     }
 
     public void ifCmp(Type param1, Type param2) {
@@ -237,7 +237,7 @@ extends LocalVariablesSorter {
     }
 
     public void loadLocal(int param1, Type param2) {
-        this.delegate.visitVarInsn(param2.getOpcode(param1));
+        this.delegate.visitInsn(param2.getOpcode(param1));
     }
 
     public void iinc(int param1, int param2) {
@@ -371,23 +371,23 @@ extends LocalVariablesSorter {
         switch (param1.getEffectiveSort()) {
             case 6: {
                 if (param2 == 156 || param2 == 157) {
-                    this.delegate.visitVarInsn(149);
+                    this.delegate.visitInsn(149);
                 } else {
-                    this.delegate.visitVarInsn(150);
+                    this.delegate.visitInsn(150);
                 }
                 this.delegate.visitJumpInsn(param2, param3);
                 return;
             }
             case 7: {
-                this.delegate.visitVarInsn(148);
+                this.delegate.visitInsn(148);
                 this.delegate.visitJumpInsn(param2, param3);
                 return;
             }
             case 8: {
                 if (param2 == 156 || param2 == 157) {
-                    this.delegate.visitVarInsn(151);
+                    this.delegate.visitInsn(151);
                 } else {
-                    this.delegate.visitVarInsn(152);
+                    this.delegate.visitInsn(152);
                 }
                 this.delegate.visitJumpInsn(param2, param3);
                 return;
@@ -521,11 +521,11 @@ extends LocalVariablesSorter {
     }
 
     public void pop2() {
-        this.delegate.visitVarInsn(190);
+        this.delegate.visitInsn(190);
     }
 
     public void dup() {
-        this.delegate.visitVarInsn(191);
+        this.delegate.visitInsn(191);
     }
 
     public void checkCast2(Type param1) {

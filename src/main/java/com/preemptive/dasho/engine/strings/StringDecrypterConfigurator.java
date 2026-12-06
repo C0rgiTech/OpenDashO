@@ -16,7 +16,6 @@ import com.preemptive.dasho.bytecode.model.MethodTransformer;
 import com.preemptive.dasho.project.model.ProjectConfig;
 import com.preemptive.dasho.engine.rename.RenameRegistry;
 import com.preemptive.dasho.engine.protection.ShelfLifeConstants;
-import com.preemptive.dasho.project.rules.SupertypeAware;
 import com.preemptive.dasho.engine.TaskProgressReporter;
 import com.preemptive.dasho.support.logging.UnsupportedFormatException;
 import com.preemptive.exception.CustomEncryptionException;
@@ -738,7 +737,7 @@ public class StringDecrypterConfigurator {
         String v4 = StringDecrypterConfigurator.createCipherClassName(param0, "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/String;", param1, param2);
         MethodVisitor v5 = v3.visitMethod(10, v4, "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/String;", null, null);
         v5.visitLdcInsn("");
-        v5.visitVarInsn(176);
+        v5.visitInsn(176);
         v5.visitMaxs(1, 0);
         v5.visitMaxs();
         v5.endMethod();

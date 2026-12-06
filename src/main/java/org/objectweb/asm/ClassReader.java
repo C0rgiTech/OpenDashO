@@ -1567,7 +1567,7 @@ public class ClassReader {
                                     case 191:
                                     case 194:
                                     case 195:
-                                        param1.visitVarInsn(v32);
+                                        param1.visitInsn(v32);
                                         v4++;
                                         break;
                                     case 16:

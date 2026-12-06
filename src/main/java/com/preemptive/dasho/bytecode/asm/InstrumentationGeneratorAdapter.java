@@ -92,10 +92,10 @@ NameCallback {
     }
 
     @Override
-    public void visitVarInsn(int param1) {
+    public void visitInsn(int param1) {
         DashOError dashOError;
         try {
-            super.visitVarInsn(param1);
+            super.visitInsn(param1);
             return;
         }
         catch (ArrayIndexOutOfBoundsException v2) {

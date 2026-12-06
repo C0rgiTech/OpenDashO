@@ -94,11 +94,11 @@ public abstract class MethodVisitor {
         this.delegate.visitFrame(param1, param2, param3, param4, param5);
     }
 
-    public void visitVarInsn(int param1) {
+    public void visitInsn(int param1) {
         if (this.delegate == null) {
             return;
         }
-        this.delegate.visitVarInsn(param1);
+        this.delegate.visitInsn(param1);
     }
 
     public void visitVariable(int param1, int param2) {

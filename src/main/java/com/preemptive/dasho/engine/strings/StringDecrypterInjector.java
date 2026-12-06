@@ -17,7 +17,6 @@ import com.preemptive.exception.DashOError;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 import org.objectweb.asm.ClassVisitor;
@@ -77,48 +76,48 @@ extends InjectionPlan {
         Label v9 = new Label();
         Label v10 = new Label();
         if (RANDOM.nextInt(3) == 1) {
-            v2.visitVarInsn(5);
-            v2.visitVarInsn(89);
-            v2.visitVarInsn(96);
+            v2.visitInsn(5);
+            v2.visitInsn(89);
+            v2.visitInsn(96);
         } else {
-            v2.visitVarInsn(7);
+            v2.visitInsn(7);
         }
-        v2.visitVarInsn(89);
-        v2.visitVarInsn(4);
+        v2.visitInsn(89);
+        v2.visitInsn(4);
         if (RANDOM.nextBoolean()) {
-            v2.visitVarInsn(95);
+            v2.visitInsn(95);
         }
-        v2.visitVarInsn(96);
-        v2.visitVarInsn(3);
+        v2.visitInsn(96);
+        v2.visitInsn(3);
         v2.visitVarInsn(25, this.decrypterKind.refIndex);
         if (this.keyOffset != 0) {
             v2.visitIincInsn(this.decrypterKind.objectIndex, this.keyOffset);
         }
         v2.visitMethodInsn(182, JvmNameConstants.JAVA_LANG_STRING_NAME, "toCharArray", "()[C", false);
-        v2.visitVarInsn(89);
-        v2.visitVarInsn(190);
+        v2.visitInsn(89);
+        v2.visitInsn(190);
         v2.visitVarInsn(54, v6);
         v2.visitVarInsn(58, v5);
         v2.visitVarInsn(54, v7);
-        v2.visitVarInsn(120);
+        v2.visitInsn(120);
         switch (RANDOM.nextInt(4)) {
             case 2: {
-                v2.visitVarInsn(4);
-                v2.visitVarInsn(100);
+                v2.visitInsn(4);
+                v2.visitInsn(100);
                 break;
             }
             case 1: {
                 v2.visitVariable(16, -1);
-                v2.visitVarInsn(96);
+                v2.visitInsn(96);
                 break;
             }
             default: {
-                v2.visitVarInsn(2);
-                v2.visitVarInsn(96);
+                v2.visitInsn(2);
+                v2.visitInsn(96);
             }
         }
         v2.visitVariable(16, 32);
-        v2.visitVarInsn(130);
+        v2.visitInsn(130);
         v2.visitVarInsn(54, v8);
         v2.visitLabel(v9);
         v2.visitVarInsn(25, v5);
@@ -126,44 +125,44 @@ extends InjectionPlan {
         v2.visitVarInsn(21, v6);
         v2.visitJumpInsn(159, v10);
         v2.visitVarInsn(21, v7);
-        v2.visitVarInsn(92);
-        v2.visitVarInsn(52);
+        v2.visitInsn(92);
+        v2.visitInsn(52);
         v2.visitVarInsn(21, this.decrypterKind.objectIndex);
         v2.visitVarInsn(21, v8);
-        v2.visitVarInsn(126);
+        v2.visitInsn(126);
         if (RANDOM.nextBoolean()) {
-            v2.visitVarInsn(95);
+            v2.visitInsn(95);
         }
-        v2.visitVarInsn(130);
+        v2.visitInsn(130);
         if (this.decrypterKind.hasIntParam()) {
             v2.visitVarInsn(21, this.decrypterKind.objectIndex);
             v2.visitVarInsn(21, this.decrypterKind.intIndex);
-            v2.visitVarInsn(96);
+            v2.visitInsn(96);
             v2.visitVarInsn(54, this.decrypterKind.objectIndex);
         } else {
             v2.visitIincInsn(this.decrypterKind.objectIndex, this.keyMultiplier);
         }
         v2.visitIincInsn(v7, 1);
-        v2.visitVarInsn(146);
-        v2.visitVarInsn(85);
+        v2.visitInsn(146);
+        v2.visitInsn(85);
         v2.visitJumpInsn(167, v9);
         v2.visitLabel(v10);
         boolean v11 = RANDOM.nextBoolean();
         if (v11) {
             v2.visitVarInsn(21, v7);
-            v2.visitVarInsn(95);
+            v2.visitInsn(95);
         }
-        v2.visitVarInsn(3);
+        v2.visitInsn(3);
         v2.visitVarInsn(21, v6);
         v2.visitMethodInsn(184, JvmNameConstants.JAVA_LANG_STRING_NAME, "valueOf", "([CII)Ljava/lang/String;", false);
         if (this.enabled) {
             v2.visitMethodInsn(182, JvmNameConstants.JAVA_LANG_STRING_NAME, "intern", "()Ljava/lang/String;", false);
         }
         if (v11) {
-            v2.visitVarInsn(95);
-            v2.visitVarInsn(87);
+            v2.visitInsn(95);
+            v2.visitInsn(87);
         }
-        v2.visitVarInsn(176);
+        v2.visitInsn(176);
         v2.visitMaxs();
         v2.visitMaxs(0, 0);
         v2.endMethod();
@@ -171,13 +170,13 @@ extends InjectionPlan {
 
     public void emitDecrypterClass(ClassVisitor param1) {
         MethodVisitor v2 = param1.visitMethod(9, "onsite", "(Ljava/lang/String;)Ljava/lang/String;", null, null);
-        v2.visitVarInsn(6);
+        v2.visitInsn(6);
         v2.visitVarInsn(54, 1);
         v2.visitTypeInsn(187, "java/lang/StringBuilder");
-        v2.visitVarInsn(89);
+        v2.visitInsn(89);
         v2.visitMethodInsn(183, "java/lang/StringBuilder", "<init>", "()V", false);
         v2.visitVarInsn(58, 2);
-        v2.visitVarInsn(3);
+        v2.visitInsn(3);
         v2.visitVarInsn(54, 3);
         v2.visitVarInsn(25, 0);
         v2.visitMethodInsn(182, "java/lang/String", "length", "()I", false);
@@ -203,16 +202,16 @@ extends InjectionPlan {
         v2.visitJumpInsn(163, v5);
         v2.visitVarInsn(21, 5);
         v2.visitVariable(16, 97);
-        v2.visitVarInsn(100);
+        v2.visitInsn(100);
         v2.visitVarInsn(21, 1);
-        v2.visitVarInsn(96);
+        v2.visitInsn(96);
         v2.visitVariable(16, 26);
-        v2.visitVarInsn(96);
+        v2.visitInsn(96);
         v2.visitVariable(16, 26);
-        v2.visitVarInsn(112);
+        v2.visitInsn(112);
         v2.visitVariable(16, 97);
-        v2.visitVarInsn(96);
-        v2.visitVarInsn(146);
+        v2.visitInsn(96);
+        v2.visitInsn(146);
         v2.visitVarInsn(54, 5);
         v2.visitJumpInsn(167, v7);
         v2.visitLabel(v5);
@@ -224,16 +223,16 @@ extends InjectionPlan {
         v2.visitJumpInsn(163, v6);
         v2.visitVarInsn(21, 5);
         v2.visitVariable(16, 65);
-        v2.visitVarInsn(100);
+        v2.visitInsn(100);
         v2.visitVarInsn(21, 1);
-        v2.visitVarInsn(96);
+        v2.visitInsn(96);
         v2.visitVariable(16, 26);
-        v2.visitVarInsn(96);
+        v2.visitInsn(96);
         v2.visitVariable(16, 26);
-        v2.visitVarInsn(112);
+        v2.visitInsn(112);
         v2.visitVariable(16, 65);
-        v2.visitVarInsn(96);
-        v2.visitVarInsn(146);
+        v2.visitInsn(96);
+        v2.visitInsn(146);
         v2.visitVarInsn(54, 5);
         v2.visitJumpInsn(167, v7);
         v2.visitLabel(v6);
@@ -241,13 +240,13 @@ extends InjectionPlan {
         v2.visitVarInsn(25, 2);
         v2.visitVarInsn(21, 5);
         v2.visitMethodInsn(182, "java/lang/StringBuilder", "append", "(C)Ljava/lang/StringBuilder;", false);
-        v2.visitVarInsn(87);
+        v2.visitInsn(87);
         v2.visitIincInsn(3, 1);
         v2.visitJumpInsn(167, v3);
         v2.visitLabel(v4);
         v2.visitVarInsn(25, 2);
         v2.visitMethodInsn(182, "java/lang/StringBuilder", "toString", "()Ljava/lang/String;", false);
-        v2.visitVarInsn(176);
+        v2.visitInsn(176);
         v2.visitMaxs(0, 0);
         v2.visitMaxs();
         v2.endMethod();
@@ -256,13 +255,13 @@ extends InjectionPlan {
     private final void transformClass(ClassVisitor param1) {
         MethodVisitor v2 = param1.visitMethod(9, this.name, "()I", null, null);
         v2.visitTypeInsn(187, "java/util/Random");
-        v2.visitVarInsn(89);
+        v2.visitInsn(89);
         v2.visitMethodInsn(183, "java/util/Random", "<init>", "()V", false);
         v2.visitVariable(16, 75);
         v2.visitMethodInsn(182, "java/util/Random", "nextInt", "(I)I", false);
-        v2.visitVarInsn(4);
-        v2.visitVarInsn(96);
-        v2.visitVarInsn(172);
+        v2.visitInsn(4);
+        v2.visitInsn(96);
+        v2.visitInsn(172);
         v2.visitMaxs(2, 0);
         v2.visitMaxs();
         v2.endMethod();

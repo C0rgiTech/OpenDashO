@@ -50,7 +50,7 @@ implements VersionConstants {
         }
     }
 
-   public void visitVarInsn(int param1) {
+   public void visitInsn(int param1) {
       if (this.staticMethod && !this.hasReturnValue) {
          switch (param1) {
             case 0:
@@ -329,7 +329,7 @@ implements VersionConstants {
          }
       }
 
-      super.visitVarInsn(param1);
+      super.visitInsn(param1);
    }
 
     private static /* synthetic */ String getTypeName(int param0) {

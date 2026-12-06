@@ -14,7 +14,7 @@ extends MethodVisitor {
         super(0);
     }
 
-    public void visitVarInsn(int param1) {
+    public void visitInsn(int param1) {
         switch (param1) {
             case 89: {
                 this.dup();
@@ -780,13 +780,13 @@ extends MethodVisitor {
     }
 
     public void nop() {
-        this.delegate.visitVarInsn(0);
+        this.delegate.visitInsn(0);
     }
 
     public void push(Object param1) {
         block1: {
             if (param1 != null) break block1;
-            this.delegate.visitVarInsn(1);
+            this.delegate.visitInsn(1);
             return;
         }
         this.delegate.visitLdcInsn(param1);
@@ -794,7 +794,7 @@ extends MethodVisitor {
 
     public void iconst(int param1) {
         if (param1 >= -1 && param1 <= 5) {
-            this.delegate.visitVarInsn(3 + param1);
+            this.delegate.visitInsn(3 + param1);
             return;
         }
         if (param1 >= -128 && param1 <= 127) {
@@ -812,7 +812,7 @@ extends MethodVisitor {
         if (param1 != 0L && param1 != 1L) {
             this.delegate.visitLdcInsn(param1);
         } else {
-            this.delegate.visitVarInsn(9 + (int)param1);
+            this.delegate.visitInsn(9 + (int)param1);
         }
     }
 
@@ -820,7 +820,7 @@ extends MethodVisitor {
         block1: {
             int v2 = Float.floatToIntBits(param1);
             if ((long)v2 != 0L && v2 != 1065353216 && v2 != 0x40000000) break block1;
-            this.delegate.visitVarInsn(11 + (int)param1);
+            this.delegate.visitInsn(11 + (int)param1);
             return;
         }
         this.delegate.visitLdcInsn(Float.valueOf(param1));
@@ -829,7 +829,7 @@ extends MethodVisitor {
     public void dconst(double param1) {
         long v3 = Double.doubleToLongBits(param1);
         if (v3 == 0L || v3 == 0x3FF0000000000000L) {
-            this.delegate.visitVarInsn(14 + (int)param1);
+            this.delegate.visitInsn(14 + (int)param1);
         } else {
             this.delegate.visitLdcInsn(param1);
         }
@@ -852,7 +852,7 @@ extends MethodVisitor {
     }
 
     public void aload(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(46));
+        this.delegate.visitInsn(param1.getOpcode(46));
     }
 
     public void store(int param1, Type param2) {
@@ -860,91 +860,91 @@ extends MethodVisitor {
     }
 
     public void astore(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(79));
+        this.delegate.visitInsn(param1.getOpcode(79));
     }
 
     public void pop() {
-        this.delegate.visitVarInsn(87);
+        this.delegate.visitInsn(87);
     }
 
     public void pop2() {
-        this.delegate.visitVarInsn(88);
+        this.delegate.visitInsn(88);
     }
 
     public void dup() {
-        this.delegate.visitVarInsn(89);
+        this.delegate.visitInsn(89);
     }
 
     public void dup2() {
-        this.delegate.visitVarInsn(92);
+        this.delegate.visitInsn(92);
     }
 
     public void dupX1() {
-        this.delegate.visitVarInsn(90);
+        this.delegate.visitInsn(90);
     }
 
     public void dupX2() {
-        this.delegate.visitVarInsn(91);
+        this.delegate.visitInsn(91);
     }
 
     public void dup2X1() {
-        this.delegate.visitVarInsn(93);
+        this.delegate.visitInsn(93);
     }
 
     public void dup2X2() {
-        this.delegate.visitVarInsn(94);
+        this.delegate.visitInsn(94);
     }
 
     public void swap() {
-        this.delegate.visitVarInsn(95);
+        this.delegate.visitInsn(95);
     }
 
     public void add(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(96));
+        this.delegate.visitInsn(param1.getOpcode(96));
     }
 
     public void sub(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(100));
+        this.delegate.visitInsn(param1.getOpcode(100));
     }
 
     public void mul(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(104));
+        this.delegate.visitInsn(param1.getOpcode(104));
     }
 
     public void div(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(108));
+        this.delegate.visitInsn(param1.getOpcode(108));
     }
 
     public void rem(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(112));
+        this.delegate.visitInsn(param1.getOpcode(112));
     }
 
     public void neg(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(116));
+        this.delegate.visitInsn(param1.getOpcode(116));
     }
 
     public void shl(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(120));
+        this.delegate.visitInsn(param1.getOpcode(120));
     }
 
     public void shr(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(122));
+        this.delegate.visitInsn(param1.getOpcode(122));
     }
 
     public void ushr(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(124));
+        this.delegate.visitInsn(param1.getOpcode(124));
     }
 
     public void and(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(126));
+        this.delegate.visitInsn(param1.getOpcode(126));
     }
 
     public void applyVoid(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(128));
+        this.delegate.visitInsn(param1.getOpcode(128));
     }
 
     public void xor(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(130));
+        this.delegate.visitInsn(param1.getOpcode(130));
     }
 
     public void iinc(int param1, int param2) {
@@ -960,79 +960,79 @@ extends MethodVisitor {
             if (param1 == param2) return;
             if (param1 == Type.DOUBLE_TYPE) {
                 if (param2 == Type.FLOAT_TYPE) {
-                    param0.visitVarInsn(144);
+                    param0.visitInsn(144);
                     return;
                 }
                 if (param2 != Type.LONG_TYPE) {
-                    param0.visitVarInsn(142);
+                    param0.visitInsn(142);
                     InstructionBuilder.emitCast(param0, Type.INT_TYPE, param2);
                     return;
                 }
-                param0.visitVarInsn(143);
+                param0.visitInsn(143);
                 return;
             }
             if (param1 == Type.FLOAT_TYPE) {
                 if (param2 == Type.DOUBLE_TYPE) {
-                    param0.visitVarInsn(141);
+                    param0.visitInsn(141);
                     return;
                 }
                 if (param2 == Type.LONG_TYPE) {
-                    param0.visitVarInsn(140);
+                    param0.visitInsn(140);
                     return;
                 }
             } else if (param1 == Type.LONG_TYPE) {
                 if (param2 == Type.DOUBLE_TYPE) {
-                    param0.visitVarInsn(138);
+                    param0.visitInsn(138);
                     return;
                 }
                 break block16;
             } else {
                 if (param2 == Type.BYTE_TYPE) {
-                    param0.visitVarInsn(145);
+                    param0.visitInsn(145);
                     return;
                 }
                 if (param2 == Type.CHAR_TYPE) {
-                    param0.visitVarInsn(146);
+                    param0.visitInsn(146);
                     return;
                 }
                 if (param2 == Type.DOUBLE_TYPE) {
-                    param0.visitVarInsn(135);
+                    param0.visitInsn(135);
                     return;
                 }
                 if (param2 == Type.FLOAT_TYPE) {
-                    param0.visitVarInsn(134);
+                    param0.visitInsn(134);
                     return;
                 }
                 if (param2 == Type.LONG_TYPE) {
-                    param0.visitVarInsn(133);
+                    param0.visitInsn(133);
                     return;
                 }
                 if (param2 != Type.SHORT_TYPE) return;
-                param0.visitVarInsn(147);
+                param0.visitInsn(147);
                 return;
             }
-            param0.visitVarInsn(139);
+            param0.visitInsn(139);
             InstructionBuilder.emitCast(param0, Type.INT_TYPE, param2);
             return;
         }
         if (param2 != Type.FLOAT_TYPE) {
-            param0.visitVarInsn(136);
+            param0.visitInsn(136);
             InstructionBuilder.emitCast(param0, Type.INT_TYPE, param2);
             return;
         }
-        param0.visitVarInsn(137);
+        param0.visitInsn(137);
     }
 
     public void lcmp() {
-        this.delegate.visitVarInsn(148);
+        this.delegate.visitInsn(148);
     }
 
     public void cmpl(Type param1) {
-        this.delegate.visitVarInsn(param1 == Type.FLOAT_TYPE ? 149 : 151);
+        this.delegate.visitInsn(param1 == Type.FLOAT_TYPE ? 149 : 151);
     }
 
     public void cmpg(Type param1) {
-        this.delegate.visitVarInsn(param1 == Type.FLOAT_TYPE ? 150 : 152);
+        this.delegate.visitInsn(param1 == Type.FLOAT_TYPE ? 150 : 152);
     }
 
     public void ifeq(Label param1) {
@@ -1112,7 +1112,7 @@ extends MethodVisitor {
     }
 
     public void areturn(Type param1) {
-        this.delegate.visitVarInsn(param1.getOpcode(172));
+        this.delegate.visitInsn(param1.getOpcode(172));
     }
 
     public void getstatic(String param1, String param2, String param3) {
@@ -1251,11 +1251,11 @@ extends MethodVisitor {
     }
 
     public void arraylength() {
-        this.delegate.visitVarInsn(190);
+        this.delegate.visitInsn(190);
     }
 
     public void athrow() {
-        this.delegate.visitVarInsn(191);
+        this.delegate.visitInsn(191);
     }
 
     public void checkcast(Type param1) {
@@ -1267,11 +1267,11 @@ extends MethodVisitor {
     }
 
     public void monitorenter() {
-        this.delegate.visitVarInsn(194);
+        this.delegate.visitInsn(194);
     }
 
     public void monitorexit() {
-        this.delegate.visitVarInsn(195);
+        this.delegate.visitInsn(195);
     }
 
     public void multianewarray(String param1, int param2) {

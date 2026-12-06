@@ -34,7 +34,7 @@ extends BytecodeEmitter {
         InstrumentationGeneratorAdapter v9 = new InstrumentationGeneratorAdapter(param0, param1, v8, v5, v7, 8, "<clinit>", "()V", null, null);
         SecretsWrapperGenerator v10 = new SecretsWrapperGenerator(param3, param4, v9);
         v10.emitSuperCall();
-        v7.visitVarInsn(177);
+        v7.visitInsn(177);
         v7.visitMaxs(1, 0);
         v7.visitMaxs();
         v7.endMethod();

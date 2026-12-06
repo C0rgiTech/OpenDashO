@@ -366,7 +366,7 @@ extends LicenseOption<DashoCommandLineArguments> {
          TaskProgressReporter.finishObfuscation();
          return 0;
       } catch (Exception var10) {
-         logger.printException(var10);
+         logger.printThrowable(var10);
          logger.flush();
          TaskProgressReporter.cancel();
          return 1;
