@@ -445,7 +445,7 @@ implements StringKeyMapper {
         return bl;
     }
 
-    public boolean isAppBundleEnabled() {
+    public boolean isRenameAnnotations() {
         return this.project.isRenameAnnotations();
     }
 

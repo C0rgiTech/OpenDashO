@@ -5,15 +5,12 @@ import com.preemptive.dasho.project.model.AbstractPatternRule;
 import com.preemptive.dasho.app.analytics.AnalyticsEventSender;
 import com.preemptive.dasho.support.io.ArchiveRepository;
 import com.preemptive.dasho.bytecode.model.BytecodeMethodModel;
-import com.preemptive.dasho.bytecode.model.ClassAndMethodKey;
-import com.preemptive.dasho.bytecode.attributes.ClassFileAttribute;
 import com.preemptive.dasho.bytecode.model.ClassInfo;
 import com.preemptive.dasho.project.model.ClassModel;
 import com.preemptive.dasho.bytecode.model.ClassName;
 import com.preemptive.dasho.bytecode.model.ClassNameMapper;
 import com.preemptive.dasho.bytecode.model.ClassReference;
 import com.preemptive.dasho.support.concurrent.Condition;
-import com.preemptive.dasho.bytecode.constantpool.ConstantEntry;
 import com.preemptive.dasho.bytecode.constantpool.ConstantPoolItem;
 import com.preemptive.dasho.engine.DashOClassPool;
 import com.preemptive.dasho.engine.DashoCommandRuntime;
@@ -54,7 +51,6 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -1585,7 +1581,7 @@ public class RenameEngine {
          this.applyRenameExclusionClasses(var7);
       }
 
-      if (!this.renameOptions.isAppBundleEnabled()) {
+      if (!this.renameOptions.isRenameAnnotations()) {
          this.applyRenameExclusionMethods();
       }
    }

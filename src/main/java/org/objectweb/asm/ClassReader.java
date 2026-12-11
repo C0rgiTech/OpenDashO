@@ -8,46 +8,47 @@ import java.io.InputStream;
 
 public class ClassReader {
     @Deprecated
-    public final byte[] deprecatedClassFileBuffer;
+    public final byte[] b;
     public final int header;
     public final byte[] classFileBuffer;
     private final int[] constantPoolOffsets;
-    private final String[] cachedUtf8Strings;
+    private final String[] constantUtf8Values;
     private final InvokeDynamicEntry[] invokeDynamicCache;
     private final int[] bootstrapMethodOffsets;
     private final int maxStringLength;
 
-    public ClassReader(byte[] param1) {
-        this(param1, 0, param1.length);
+    public ClassReader(byte[] classFile) {
+        this(classFile, 0, classFile.length);
     }
 
-    public ClassReader(byte[] param1, int param2, int param3) {
-        this(param1, param2, true);
+    public ClassReader(byte[] classFile, int classFileOffset, int classFileLength) {
+        this(classFile, classFileOffset, true);
     }
 
-   public ClassReader(byte[] param1, int param2, boolean param3) {
+   public ClassReader(byte[] param1, int classFileOffset, boolean checkClassVersion) {
       this.classFileBuffer = param1;
-      this.deprecatedClassFileBuffer = param1;
-      if (param3 && this.readShort(param2 + 6) > 70) {
-         throw new IllegalArgumentException(unsupportedMajorVersionMessage(this.readShort(param2 + 6)));
+      this.b = param1;
+      if (checkClassVersion && this.readShort(classFileOffset + 6) > 70) {
+         short param0 = this.readShort(classFileOffset + 6);
+         throw new IllegalArgumentException("Unsupported class file major version " + param0);
       } else {
-         int v4 = this.readUnsignedShort(param2 + 8);
-         this.constantPoolOffsets = new int[v4];
-         this.cachedUtf8Strings = new String[v4];
-         int v5 = 1;
-         int v6 = param2 + 10;
-         int v7 = 0;
-         boolean v8 = false;
-         boolean v9 = false;
+         int constantPoolCount = this.readUnsignedShort(classFileOffset + 8);
+         this.constantPoolOffsets = new int[constantPoolCount];
+         this.constantUtf8Values = new String[constantPoolCount];
+         int currentCpInfoIndex = 1;
+         int currentCpInfoOffset = classFileOffset + 10;
+         int currentMaxStringLength7 = 0;
+         boolean hasBootstrapMethods = false;
+         boolean hasConstantDynamic = false;
 
-         while (v5 < v4) {
-            this.constantPoolOffsets[v5++] = v6 + 1;
+         while (currentCpInfoIndex < constantPoolCount) {
+            this.constantPoolOffsets[currentCpInfoIndex++] = currentCpInfoOffset + 1;
             int v10;
-            switch (param1[v6]) {
+            switch (param1[currentCpInfoOffset]) {
                case 1:
-                  v10 = 3 + this.readUnsignedShort(v6 + 1);
-                  if (v10 > v7) {
-                     v7 = v10;
+                  v10 = 3 + this.readUnsignedShort(currentCpInfoOffset + 1);
+                  if (v10 > currentMaxStringLength7) {
+                     currentMaxStringLength7 = v10;
                   }
                   break;
                case 2:
@@ -66,7 +67,7 @@ public class ClassReader {
                case 5:
                case 6:
                   v10 = 9;
-                  v5++;
+                  currentCpInfoIndex++;
                   break;
                case 7:
                case 8:
@@ -80,29 +81,27 @@ public class ClassReader {
                   break;
                case 17:
                   v10 = 5;
-                  v8 = true;
-                  v9 = true;
+                  hasBootstrapMethods = true;
+                  hasConstantDynamic = true;
                   break;
                case 18:
                   v10 = 5;
-                  v8 = true;
+                  hasBootstrapMethods = true;
             }
 
-            v6 += v10;
+            currentCpInfoOffset += v10;
          }
 
-         this.maxStringLength = v7;
-         this.header = v6;
-         this.invokeDynamicCache = v9 ? new InvokeDynamicEntry[v4] : null;
-         this.bootstrapMethodOffsets = v8 ? this.readBootstrapMethods(v7) : null;
+         this.maxStringLength = currentMaxStringLength7;
+         this.header = currentCpInfoOffset;
+         this.invokeDynamicCache = hasConstantDynamic ? new InvokeDynamicEntry[constantPoolCount] : null;
+         this.bootstrapMethodOffsets = hasBootstrapMethods ? this.readBootstrapMethods(currentMaxStringLength7) : null;
       }
    }
 
-    private static /* synthetic */ String unsupportedMajorVersionMessage(short param0) {
-        return "Unsupported class file major version " + param0;
-    }
+   /* synthetic */
 
-    public ClassReader(InputStream param1) throws IOException {
+   public ClassReader(InputStream param1) throws IOException {
         this(ClassReader.readAllBytes(param1, false));
     }
 
@@ -2775,13 +2774,13 @@ public class ClassReader {
     }
 
     public final String readUtf(int param1, char[] param2) {
-        String v3 = this.cachedUtf8Strings[param1];
+        String v3 = this.constantUtf8Values[param1];
         if (v3 != null) {
             return v3;
         }
         int v4 = this.constantPoolOffsets[param1];
-        this.cachedUtf8Strings[param1] = this.decodeModifiedUtf8(v4 + 2, this.readUnsignedShort(v4), param2);
-        return this.cachedUtf8Strings[param1];
+        this.constantUtf8Values[param1] = this.decodeModifiedUtf8(v4 + 2, this.readUnsignedShort(v4), param2);
+        return this.constantUtf8Values[param1];
     }
 
    private final String decodeModifiedUtf8(int param1, int param2, char[] param3) {

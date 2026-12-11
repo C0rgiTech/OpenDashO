@@ -25,7 +25,6 @@ import com.preemptive.dasho.bytecode.asm.BytecodeEmitter;
 import com.preemptive.dasho.bytecode.model.BytecodeMethodModel;
 import com.preemptive.dasho.project.model.CheckLocationTypeAdapter;
 import com.preemptive.dasho.bytecode.model.ClassAccessRecord;
-import com.preemptive.dasho.bytecode.model.ClassDataProvider;
 import com.preemptive.dasho.bytecode.attributes.ClassFileAttribute;
 import com.preemptive.dasho.support.io.ClassFileSource;
 import com.preemptive.dasho.bytecode.model.ClassInfo;
@@ -63,7 +62,6 @@ import com.preemptive.dasho.support.logging.LogDispatcher;
 import com.preemptive.dasho.support.logging.LogPrintStream;
 import com.preemptive.dasho.bytecode.analysis.MappedNameSet;
 import com.preemptive.dasho.engine.rename.MemberNameExpander;
-import com.preemptive.dasho.bytecode.model.MemberSource;
 import com.preemptive.dasho.bytecode.instructions.ConstantOperandScanner;
 import com.preemptive.dasho.support.logging.Messages;
 import com.preemptive.dasho.engine.optimize.MethodCallRemovalAction;
@@ -118,7 +116,6 @@ import com.preemptive.exception.DashOFieldNotFoundException;
 import com.preemptive.exception.DashOUnsupportedClassVersionError;
 import com.preemptive.exception.SchemaException;
 import java.beans.BeanInfo;
-import java.beans.FeatureDescriptor;
 import java.beans.IndexedPropertyDescriptor;
 import java.beans.IntrospectionException;
 import java.beans.Introspector;
@@ -129,7 +126,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.lang.invoke.LambdaMetafactory;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.net.MalformedURLException;
@@ -341,7 +337,7 @@ extends LicenseOption<DashoCommandLineArguments> {
             TaskProgressReporter.reportWarning(var11);
 
             try {
-               checkForUpdates();
+               process();
             } finally {
                TaskProgressReporter.reportDebug(var11);
                TaskProgressReporter.reportInfo(var11);
@@ -366,7 +362,7 @@ extends LicenseOption<DashoCommandLineArguments> {
         DashoCommandRuntime.getLicenseValidator().printBanner(logger, DashoCommandRuntime.getVersionLabel(), DashoCommandRuntime.getProductInfo().getReleaseYear());
     }
 
-    private static void checkForUpdates() throws DashOException, IOException {
+    private static void process() throws DashOException, IOException {
         long v22;
         block11: {
             block10: {
@@ -709,28 +705,16 @@ extends LicenseOption<DashoCommandLineArguments> {
         return v0;
     }
 
-    private static void printSeparator() throws DashOException {
+    private static void processAnnotations() throws DashOException {
         if (logger.isVerboseEnabled()) {
             logger.println();
             logger.println("Processing Annotations...");
         }
-        Iterator<ClassInfo> v0 = classRepository.getSyntheticClasses().iterator();
-        boolean bl = true;
-        while (true) {
-            boolean bl2 = false;
-            ClassInfo v1 = null;
-            if (!bl || (bl = false) || !true) {
-                DashoCommandRuntime.addConstructorRule(v1, 0, bl2);
+        boolean renameAnnotations = projectContext.isRenameAnnotations();
+        for (ClassInfo info : classRepository.getSyntheticClasses()) {
+            if (info.isAnnotation()) {
+                addConstructorRule(info, 0, renameAnnotations);
             }
-            do {
-                if (v0.hasNext()) continue;
-                return;
-            } while (!(v1 = v0.next()).isAnnotation());
-            if (!projectContext.isAppBundleEnabled()) {
-                bl2 = true;
-                continue;
-            }
-            bl2 = false;
         }
     }
 
@@ -2777,7 +2761,7 @@ extends LicenseOption<DashoCommandLineArguments> {
             v1.processAllClasses();
             checkControlFlow();
             initializeLicense(false);
-            printSeparator();
+            processAnnotations();
             processExcludedNames();
         } while (referencedEntityCount() > previousCount || !instrumentedMembers.isEmpty() || !excludedClassNames.isEmpty());
 

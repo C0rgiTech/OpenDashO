@@ -131,6 +131,16 @@ public class ConstantPool {
          v4 += !(v5 instanceof LongConstant) && !(v5 instanceof DoubleConstant2) ? 1 : 2;
       }
 
+      // NOTE(deobf): remember the slot of every entry as read. removeEntry() canonicalizes the
+      // entries through the shared ConstantPoolItem cache, so two equal constants collapse into
+      // one instance whose index is re-stamped to the *last* slot. Reading getIndex() afterwards
+      // therefore left the earlier slot of a duplicate empty, and the hole desynchronised every
+      // following slot when ClassReader walked the constant pool of the written class.
+      java.util.IdentityHashMap<ConstantPoolItem, Integer> v10 = new java.util.IdentityHashMap<ConstantPoolItem, Integer>();
+      for (ConstantPoolItem v11 : v3) {
+         v10.put(v11, Integer.valueOf(v11.getIndex()));
+      }
+
       Collections.sort(v3, new ConstantPool.EntryComparator());
 
       for (ConstantPoolItem v6 : v3) {
@@ -142,7 +152,8 @@ public class ConstantPool {
       ConstantPoolItem[] v7 = new ConstantPoolItem[this.size];
       for (ConstantPoolItem v8 : v3) {
          int v9;
-         if ((v9 = v8.getIndex()) > 0 && v9 < v7.length) {
+         Integer v12 = v10.get(v8);
+         if ((v9 = v12 == null ? v8.getIndex() : v12.intValue()) > 0 && v9 < v7.length) {
             v7[v9] = v8;
          }
       }
