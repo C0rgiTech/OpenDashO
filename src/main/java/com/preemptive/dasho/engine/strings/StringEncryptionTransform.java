@@ -232,7 +232,7 @@ extends InsnRewriteState {
         this.monitorEnter();
         this.throwTop();
         if (param1 == 1) {
-            this.visitLineNumber(154, param3);
+            this.visitJumpInsn(154, param3);
             return;
         }
         this.pushInt(param1);
@@ -244,7 +244,7 @@ extends InsnRewriteState {
         this.throwTop();
         this.pushInt(1);
         this.monitorExit();
-        this.visitLineNumber(154, param1);
+        this.visitJumpInsn(154, param1);
     }
 
     @Override
@@ -277,7 +277,7 @@ extends InsnRewriteState {
             if (!v6.hasNext()) {
                 Label v8 = this.newLabelRef();
                 this.visitFieldAccess(v4);
-                this.visitLineNumber(153, v8);
+                this.visitJumpInsn(153, v8);
                 this.emitGoto(plainStrings, v8);
                 StringEncryptionTransform.transformClass(this, v2);
                 this.visitLabel(v8);

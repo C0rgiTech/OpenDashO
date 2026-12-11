@@ -19,7 +19,7 @@ extends DebuggingCheck {
         int v3 = this.getLocalIndex(Type.INT_TYPE);
         this.setLocalType(v3, Type.INT_TYPE);
         this.getLocalType(v3, Type.INT_TYPE);
-        this.visitLineNumber(153, param1);
+        this.visitJumpInsn(153, param1);
         this.visitJump(param2);
     }
 }

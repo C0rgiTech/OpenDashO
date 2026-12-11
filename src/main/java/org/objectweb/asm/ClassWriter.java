@@ -49,23 +49,23 @@ extends ClassVisitor {
         this.setComputeMode(param2);
     }
 
-    public final void visit(int param1, int param2, String param3, String param4, String param5, String[] param6) {
-        this.version = param1;
-        this.accessFlags = param2;
-        this.thisName = this.symbolTable.setMajorVersionAndClassName(param1 & 0xFFFF, param3);
-        if (param4 != null) {
-            this.signature = this.symbolTable.addUtf8Constant(param4);
+    public final void visit(int version, int access, String name, String signature, String superName, String[] interfaces) {
+        this.version = version;
+        this.accessFlags = access;
+        this.thisName = this.symbolTable.setMajorVersionAndClassName(version & 0xFFFF, name);
+        if (signature != null) {
+            this.signature = this.symbolTable.addUtf8Constant(signature);
         }
-        int n = this.superName = param5 == null ? 0 : this.symbolTable.addClassConstant((String)param5).index;
-        if (param6 != null && param6.length > 0) {
-            this.interfaceCount = param6.length;
+        int n = this.superName = superName == null ? 0 : this.symbolTable.addClassConstant((String)superName).index;
+        if (interfaces != null && interfaces.length > 0) {
+            this.interfaceCount = interfaces.length;
             this.interfaces = new int[this.interfaceCount];
             for (int v7 = 0; v7 < this.interfaceCount; ++v7) {
-                this.interfaces[v7] = this.symbolTable.addClassConstant((String)param6[v7]).index;
+                this.interfaces[v7] = this.symbolTable.addClassConstant((String)interfaces[v7]).index;
             }
         }
         if (this.computeMode != 1) return;
-        if ((param1 & 0xFFFF) < 51) return;
+        if ((version & 0xFFFF) < 51) return;
         this.computeMode = 2;
     }
 

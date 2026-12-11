@@ -83,7 +83,7 @@ extends TamperCheckInjector {
                 this.invokeSpecial(ANDROID_SIGNATURE_TYPE, onMethodExitMethod);
                 this.getLocalType(v4, BYTE_ARRAY_TYPE);
                 this.invokeDynamic(returnType, constructorMethod);
-                this.visitLineNumber(154, param2);
+                this.visitJumpInsn(154, param2);
                 this.visitIincInsn(v6, 1);
                 this.markLabel(v14);
                 this.getLocalType(v6, Type.INT_TYPE);
@@ -109,7 +109,7 @@ extends TamperCheckInjector {
                 this.getLocalType(v8, ANDROID_CONTEXT_TYPE);
                 this.invokeSpecial(ANDROID_CONTEXT_TYPE, staticInitializerMethod);
             });
-            this.visitLineNumber(154, param2);
+            this.visitJumpInsn(154, param2);
         }
     }
 

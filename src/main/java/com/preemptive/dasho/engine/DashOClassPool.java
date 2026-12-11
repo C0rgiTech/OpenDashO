@@ -376,7 +376,7 @@ ApplicationScopeListener {
         }
     }
 
-    public void removeClasses(Collection<ClassInfo> param1) {
+    public void addRuntimeClasses(Collection<ClassInfo> param1) {
         Iterator<ClassInfo> v2 = param1.iterator();
         while (v2.hasNext()) {
             ClassInfo v3 = v2.next();

@@ -46,7 +46,7 @@ extends DebuggingCheck {
         this.markLabel(v3);
         this.getLocalType(v12, ITERATOR_TYPE);
         this.invokeInterface(ITERATOR_TYPE, HAS_NEXT_METHOD);
-        this.visitLineNumber(153, v6);
+        this.visitJumpInsn(153, v6);
         this.getLocalType(v12, ITERATOR_TYPE);
         this.invokeInterface(ITERATOR_TYPE, NEXT_METHOD);
         this.throwException(STRING_TYPE);
@@ -55,7 +55,7 @@ extends DebuggingCheck {
         this.getLocalType(v13, STRING_TYPE);
         this.ldcString("-agentlib:jdwp=");
         this.invokeSpecial(STRING_TYPE, STARTS_WITH_METHOD);
-        this.visitLineNumber(153, v4);
+        this.visitJumpInsn(153, v4);
         this.getLocalType(v13, STRING_TYPE);
         this.pushInt(15);
         this.invokeSpecial(STRING_TYPE, SUBSTRING_METHOD);
@@ -65,7 +65,7 @@ extends DebuggingCheck {
         this.getLocalType(v13, STRING_TYPE);
         this.ldcString("-Xrunjdwp:");
         this.invokeSpecial(STRING_TYPE, STARTS_WITH_METHOD);
-        this.visitLineNumber(153, v5);
+        this.visitJumpInsn(153, v5);
         this.getLocalType(v13, STRING_TYPE);
         this.pushInt(10);
         this.invokeSpecial(STRING_TYPE, SUBSTRING_METHOD);
@@ -101,7 +101,7 @@ extends DebuggingCheck {
         this.getLocalType(v16, STRING_TYPE);
         this.ldcString("suspend=");
         this.invokeSpecial(STRING_TYPE, STARTS_WITH_METHOD);
-        this.visitLineNumber(153, v9);
+        this.visitJumpInsn(153, v9);
         this.getLocalType(v16, STRING_TYPE);
         this.pushInt(8);
         this.invokeSpecial(STRING_TYPE, SUBSTRING_METHOD);
@@ -113,7 +113,7 @@ extends DebuggingCheck {
         this.visitJump(v8);
         this.markLabel(v10);
         this.getLocalType(v12, Type.INT_TYPE);
-        this.visitLineNumber(153, param1);
+        this.visitJumpInsn(153, param1);
         this.visitJump(param2);
     }
 }

@@ -97,7 +97,7 @@ extends AbstractBytecodeStep {
         this.getLocalType(param1, Type.INT_TYPE);
         this.pushInt(16);
         this.monitorExit();
-        this.visitLineNumber(153, v2);
+        this.visitJumpInsn(153, v2);
         this.recordError(DetectionFlag.NEXT);
         this.recordError(DetectionFlag.PREVIOUS);
         this.recordError(DetectionFlag.FIRST);
@@ -110,7 +110,7 @@ extends AbstractBytecodeStep {
         this.getLocalType(param1, Type.INT_TYPE);
         this.pushInt(param2);
         this.monitorExit();
-        this.visitLineNumber(153, v4);
+        this.visitJumpInsn(153, v4);
         this.recordError(param3);
         this.markLabel(v4);
     }

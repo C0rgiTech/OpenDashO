@@ -21,24 +21,24 @@ extends DebugEnabledCheck {
     @Override
     public void recordCheckRange(Label param1, Label param2) {
         TaskProgressReporter.reportError(Messages.DEBUG_ENABLED_CHECK);
-        this.invokeWithArgs(-1, MANAGEMENT_FACTORY_TYPE, "getRuntimeMXBean", new BytecodeEmitter.ArgumentEmitter[0]);
+        this.invokeWithArgs(-1, MANAGEMENT_FACTORY_TYPE, "getRuntimeMXBean");
         int v3 = this.getLocalIndex(RUNTIME_MX_BEAN_TYPE);
         this.setLocalType(v3, RUNTIME_MX_BEAN_TYPE);
-        this.invokeWithArgs(v3, RUNTIME_MX_BEAN_TYPE, "getInputArguments", new BytecodeEmitter.ArgumentEmitter[0]);
+        this.invokeWithArgs(v3, RUNTIME_MX_BEAN_TYPE, "getInputArguments");
         int v4 = this.getLocalIndex(LIST_TYPE);
         this.setLocalType(v4, LIST_TYPE);
-        this.invokeWithArgs(v4, OBJECT_TYPE, "toString", new BytecodeEmitter.ArgumentEmitter[0]);
+        this.invokeWithArgs(v4, OBJECT_TYPE, "toString");
         this.throwException(STRING_TYPE);
         v3 = this.getLocalIndex(STRING_TYPE);
         this.setLocalType(v3, STRING_TYPE);
         this.getLocalType(v3, STRING_TYPE);
         this.ldcString("-agentlib:jdwp");
         this.invokeSpecial(STRING_TYPE, INDEX_OF);
-        this.visitLineNumber(156, param2);
+        this.visitJumpInsn(156, param2);
         this.getLocalType(v3, STRING_TYPE);
         this.ldcString("-Xrunjdwp");
         this.invokeSpecial(STRING_TYPE, INDEX_OF);
-        this.visitLineNumber(156, param2);
+        this.visitJumpInsn(156, param2);
         this.visitJump(param1);
     }
 }

@@ -39,7 +39,7 @@ extends DebugEnabledCheck {
         this.invokeStaticNamed(applicationInfoType, "flags", Type.INT_TYPE);
         this.pushInt(2);
         this.monitorExit();
-        this.visitLineNumber(154, param2);
+        this.visitJumpInsn(154, param2);
         this.invokeWithArgs(v4, ANDROID_CONTEXT_TYPE, "getContentResolver", new BytecodeEmitter.ArgumentEmitter[0]);
         this.setLocalType(v5, OBJECT_TYPE);
         Label v6 = this.newLabelRef();
@@ -53,13 +53,13 @@ extends DebugEnabledCheck {
                 Label v8 = this.newLabelRef();
                 this.visitInsn(156, v8);
                 this.emitSettingLookup("adb_enabled", false, v5);
-                this.visitLineNumber(154, param2);
+                this.visitJumpInsn(154, param2);
                 this.visitJump(v6);
                 this.markLabel(v8);
             }
         }
         this.emitSettingLookup("adb_enabled", true, v5);
-        this.visitLineNumber(154, param2);
+        this.visitJumpInsn(154, param2);
         if (v3 < 17) {
             this.markLabel(v6);
         }
@@ -69,7 +69,7 @@ extends DebugEnabledCheck {
             this.visitInsn(155, param1);
         }
         this.emitSettingLookup("adb_wifi_enabled", true, v5);
-        this.visitLineNumber(153, param1);
+        this.visitJumpInsn(153, param1);
         this.visitJump(param2);
     }
 

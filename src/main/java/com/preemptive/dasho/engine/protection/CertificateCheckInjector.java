@@ -81,7 +81,7 @@ extends TamperCheckInjector {
         this.invokeSpecial(CERTIFICATE_TYPE, GET_ENCODED_METHOD);
         this.getLocalType(v7, BYTE_ARRAY_TYPE);
         this.invokeDynamic(ARRAYS_TYPE, EQUALS_METHOD);
-        this.visitLineNumber(154, param2);
+        this.visitJumpInsn(154, param2);
         this.visitIincInsn(v9, 1);
         this.markLabel(v5);
         this.getLocalType(v9, Type.INT_TYPE);

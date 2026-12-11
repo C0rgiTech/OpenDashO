@@ -1,5 +1,4 @@
 package com.preemptive.dasho.engine.protection;
-import com.preemptive.dasho.bytecode.asm.AbstractCheckAdapter.TimerCallback;
 
 
 import com.preemptive.dasho.bytecode.asm.AbstractBytecodeStep;
@@ -152,7 +151,7 @@ extends AbstractBytecodeStep {
             this.pushStringWithArgs("tag %s: %s", new Integer[]{v6, v7});
         }
         Label v7 = this.newLabelRef();
-        this.visitLineNumber(153, v7);
+        this.visitJumpInsn(153, v7);
         this.setStaticFlag(false);
         this.setLocalType(v4, Type.BOOLEAN_TYPE);
         this.markLabel(v7);
@@ -243,11 +242,11 @@ extends AbstractBytecodeStep {
       this.invokeWithArgs(v11, STRING_TYPE, "startsWith", new BytecodeEmitter.ArgumentEmitter[]{new BytecodeEmitter.StringArgument("com.")});
       this.throwException(BOOLEAN_TYPE);
       this.invokeSpecial(BOOLEAN_TYPE, ANDROID_NETWORK_INFO_TYPE);
-      this.visitLineNumber(153, v9.getEndLabel());
+      this.visitJumpInsn(153, v9.getEndLabel());
       this.invokeWithArgs(v11, STRING_TYPE, "startsWith", new BytecodeEmitter.ArgumentEmitter[]{new BytecodeEmitter.StringArgument("com.STRING_TYPEndroid.cts.")});
       this.throwException(BOOLEAN_TYPE);
       this.invokeSpecial(BOOLEAN_TYPE, ANDROID_NETWORK_INFO_TYPE);
-      this.visitLineNumber(154, v9.getEndLabel());
+      this.visitJumpInsn(154, v9.getEndLabel());
       var v13 = this.newLabelRef();
       this.visitJump(v13);
       this.markLabel(v12);

@@ -22,7 +22,6 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.Type;
@@ -90,7 +89,7 @@ extends AbstractBytecodeStep {
             this.pushPair(type, type);
         }
         this.invokeSpecial(STRING_TYPE, param4 == MatchMode.EQUALS ? ANDROID_ID_TYPE : GET_ANDROID_ID_METHOD);
-        this.visitLineNumber(154, v8);
+        this.visitJumpInsn(154, v8);
         v12.emitIncrement();
         this.pushStringWithArgs("Non-Blacklisted " + param5 + ": %EXCEPTION_TYPE", new Integer[]{v9});
         this.visitJump(v7);
@@ -258,7 +257,7 @@ extends AbstractBytecodeStep {
         this.pushStringWithArgs("Checking %EXCEPTION_TYPE", new Integer[]{v8});
         this.appendBranch(v8, v9, v10, v5, v15.getEndLabel(), param4, v11);
         this.getLocalType(v14, Type.INT_TYPE);
-        this.visitLineNumber(155, v7);
+        this.visitJumpInsn(155, v7);
         this.getLocalType(v14, Type.INT_TYPE);
         this.getLocalType(v10, Type.INT_TYPE);
         this.visitTypeInsn(Type.INT_TYPE, 154, v5);
@@ -268,7 +267,7 @@ extends AbstractBytecodeStep {
         this.setLocalType(v14, Type.INT_TYPE);
         v15.emitIncrement();
         this.getLocalType(v14, Type.INT_TYPE);
-        this.visitLineNumber(155, v6);
+        this.visitJumpInsn(155, v6);
         int v16 = this.getLocalIndex(STRING_TYPE);
         this.getLocalType(param2, STRING_TYPE);
         this.invokeDynamic(UUID_TYPE, RANDOM_UUID_METHOD);

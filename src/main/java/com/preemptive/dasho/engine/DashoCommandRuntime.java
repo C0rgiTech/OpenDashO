@@ -1068,7 +1068,7 @@ extends LicenseOption<DashoCommandLineArguments> {
              if (projectContext.isLicensingEnabled() && projectContext.isDebugCheckEnabled()) {
                 TaskProgressReporter.startPhase(TaskProgressReporter.TaskPhase.TRY_CATCH_DEFINITIONS);
                 var v3 = TryCatchControlFlowInjector.createExceptionClasses(projectContext, classRepository, classRepository.getAllClassNames());
-                classRepository.removeClasses(v3);
+                classRepository.addRuntimeClasses(v3);
                 TaskProgressReporter.endPhase(TaskProgressReporter.TaskPhase.TRY_CATCH_DEFINITIONS);
              }
 

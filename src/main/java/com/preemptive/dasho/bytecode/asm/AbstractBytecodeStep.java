@@ -80,7 +80,7 @@ extends AbstractCheckAdapter {
 
     public void recordLabel(AbstractCheckAdapter.Polarity param1, Label param2, EdgeWeight param3) {
         Label v4 = this.newLabelRef();
-        this.visitLineNumber(param1 == AbstractCheckAdapter.Polarity.POSITIVE ? 153 : 154, v4);
+        this.visitJumpInsn(param1 == AbstractCheckAdapter.Polarity.POSITIVE ? 153 : 154, v4);
         this.recordError(param3);
         if (param2 != null) {
             this.visitJump(param2);

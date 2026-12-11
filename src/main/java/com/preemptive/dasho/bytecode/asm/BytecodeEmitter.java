@@ -357,12 +357,12 @@ implements NameCallback {
         this.methodVisitor.popStackFrame();
     }
 
-    public final void visitLineNumber(int param1, Label param2) {
+    public final void visitJumpInsn(int param1, Label param2) {
         this.methodVisitor.visitJumpInsn(param1, param2);
     }
 
     public final void visitLabel(Label param1) {
-        this.visitLineNumber(153, param1);
+        this.visitJumpInsn(153, param1);
     }
 
     public final void visitJumpInsn(Label param1) {

@@ -202,12 +202,12 @@ extends AbstractLocalVariableRemover {
     }
 
     public static Collection<ClassInfo> createExceptionClasses(ProjectConfig param0, ClassRepository param1, Set<ClassInfo> param2) throws DashOException {
-        exceptionClasses = new HashMap<String, ClassInfo>();
+        exceptionClasses = new HashMap<>();
         for (ClassInfo v4 : param2) {
             String v5;
             if (AbstractPatternRule.matchesTypeList(param0.getNativeLibraryEntries(), v4) || exceptionClasses.containsKey(v5 = TryCatchControlFlowInjector.exceptionClassName(v4, param1))) continue;
             ClassWriter v6 = new ClassWriter(1);
-            v6.visit(196653, 1, v5, null, "java/lang/RuntimeException", null);
+            v6.visit(0x0003002d, 1, v5, null, "java/lang/RuntimeException", null);
             v6.visitEnd();
             try {
                 ClassInfo v7 = ClassInfo.fromBytes(v5, v6.toByteArray());
