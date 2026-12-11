@@ -4,6 +4,8 @@
 
 # OpenDashO
 
+## WARNING: OpenDashO can't be used for now, please wait for fixes.
+
 **A source-level reconstruction of a very expensive Java obfuscator.**
 Now with 100% more Maven and 0% more phone-home licensing server.
 

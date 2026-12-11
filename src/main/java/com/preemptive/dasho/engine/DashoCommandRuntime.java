@@ -1,5 +1,6 @@
 package com.preemptive.dasho.engine;
 import com.preemptive.dasho.bytecode.asm.FrameFixer;
+import com.preemptive.dasho.bytecode.constantpool.*;
 import com.preemptive.dasho.engine.rename.ClassNamePathEncoder;
 import com.preemptive.dasho.engine.rename.MemberSelectionReporter;
 import com.preemptive.dasho.engine.rename.NameFilterSet;
@@ -24,7 +25,6 @@ import com.preemptive.dasho.bytecode.asm.BytecodeEmitter;
 import com.preemptive.dasho.bytecode.model.BytecodeMethodModel;
 import com.preemptive.dasho.project.model.CheckLocationTypeAdapter;
 import com.preemptive.dasho.bytecode.model.ClassAccessRecord;
-import com.preemptive.dasho.bytecode.constantpool.ClassConstant2;
 import com.preemptive.dasho.bytecode.model.ClassDataProvider;
 import com.preemptive.dasho.bytecode.attributes.ClassFileAttribute;
 import com.preemptive.dasho.support.io.ClassFileSource;
@@ -35,18 +35,15 @@ import com.preemptive.dasho.bytecode.model.ClassPoolAware;
 import com.preemptive.dasho.bytecode.model.ClassRefVisitor;
 import com.preemptive.dasho.bytecode.model.ClassReference;
 import com.preemptive.dasho.project.rules.ClassRuleFormatter;
-import com.preemptive.dasho.bytecode.constantpool.ConstantPoolItem;
 import com.preemptive.dasho.engine.flow.ControlFlowJumblingPass;
 import com.preemptive.dasho.engine.flow.ControlFlowSplittingTransform;
 import com.preemptive.dasho.app.DashoCommandLineArguments;
 import com.preemptive.dasho.support.io.DashoInstallation;
 import com.preemptive.dasho.engine.strings.DecrypterTypeModel;
 import com.preemptive.dasho.support.text.DurationFormatter;
-import com.preemptive.dasho.bytecode.constantpool.DynamicConstantEntry;
 import com.preemptive.dasho.support.validation.EnabledState;
 import com.preemptive.dasho.project.rules.EntryPoint;
 import com.preemptive.dasho.project.rules.EntryPointType;
-import com.preemptive.dasho.bytecode.constantpool.FieldRefConstant;
 import com.preemptive.dasho.bytecode.model.FieldRefTableRow;
 import com.preemptive.dasho.support.io.FileTreeExtractor;
 import com.preemptive.dasho.support.io.FileUtils;
@@ -55,9 +52,7 @@ import com.preemptive.dasho.bytecode.attributes.GroupedResourceEntry;
 import com.preemptive.dasho.support.text.HtmlTextUtils;
 import com.preemptive.dasho.project.rules.InclusionRule;
 import com.preemptive.dasho.support.logging.InvalidInputException;
-import com.preemptive.dasho.bytecode.constantpool.InvokeDynamicEntry2;
 import com.preemptive.dasho.gui.controls.JavaCompatibilityChecker;
-import com.preemptive.dasho.bytecode.constantpool.JvmNameConstants;
 import com.preemptive.dasho.support.validation.LegacyFeatureChecker;
 import com.preemptive.dasho.project.rules.LibraryRule;
 import com.preemptive.dasho.app.licensing.License;
@@ -68,19 +63,13 @@ import com.preemptive.dasho.support.logging.LogDispatcher;
 import com.preemptive.dasho.support.logging.LogPrintStream;
 import com.preemptive.dasho.bytecode.analysis.MappedNameSet;
 import com.preemptive.dasho.engine.rename.MemberNameExpander;
-import com.preemptive.dasho.bytecode.constantpool.MemberRefConstant2;
-import com.preemptive.dasho.bytecode.constantpool.MemberRefItem;
 import com.preemptive.dasho.bytecode.model.MemberSource;
 import com.preemptive.dasho.bytecode.instructions.ConstantOperandScanner;
 import com.preemptive.dasho.support.logging.Messages;
 import com.preemptive.dasho.engine.optimize.MethodCallRemovalAction;
 import com.preemptive.dasho.bytecode.attributes.MethodParameters;
-import com.preemptive.dasho.bytecode.constantpool.MethodRefEntry;
 import com.preemptive.dasho.bytecode.model.MethodRefTableRow;
 import com.preemptive.dasho.bytecode.model.MethodTransformer;
-import com.preemptive.dasho.bytecode.constantpool.MethodTypeConstant;
-import com.preemptive.dasho.bytecode.constantpool.MethodrefConstant;
-import com.preemptive.dasho.bytecode.constantpool.NameAndTypeConstant;
 import com.preemptive.dasho.annotations.NonNull;
 import com.preemptive.dasho.project.model.ObfuscationEntry;
 import com.preemptive.dasho.engine.rename.ObfuscationNamePool;
@@ -99,8 +88,6 @@ import com.preemptive.dasho.bytecode.model.ProgramMember;
 import com.preemptive.dasho.project.model.Project;
 import com.preemptive.dasho.project.model.ProjectConfig;
 import com.preemptive.dasho.project.rules.PropertyAccessorDescriptor;
-import com.preemptive.dasho.bytecode.constantpool.RefConstant;
-import com.preemptive.dasho.bytecode.constantpool.ReferenceEntryTable;
 import com.preemptive.dasho.engine.protection.ReflectionUse;
 import com.preemptive.dasho.support.reflect.ReflectiveMethodRegistry;
 import com.preemptive.dasho.engine.rename.RenameEngine;
@@ -123,9 +110,7 @@ import com.preemptive.dasho.bytecode.model.TypeSignatureFormatter;
 import com.preemptive.dasho.support.logging.UnsupportedFormatException;
 import com.preemptive.dasho.engine.optimize.UnusedMemberMode;
 import com.preemptive.dasho.app.UserPreferences;
-import com.preemptive.dasho.bytecode.constantpool.Utf8Constant2;
 import com.preemptive.dasho.dox.model.LibraryType;
-import com.preemptive.dasho.bytecode.constantpool.fieldrefconstant_0;
 import com.preemptive.exception.DashOClassNotFoundException;
 import com.preemptive.exception.DashOError;
 import com.preemptive.exception.DashOException;
@@ -1813,7 +1798,7 @@ extends LicenseOption<DashoCommandLineArguments> {
           instrumentedMembers.add(param1);
           param1.incrementReferenceCount();
           addExcludedClasses(param1.getDescriptor());
-          var v2 = param0.getInnerClassTable();
+          ConstantPool v2 = param0.getInnerClassTable();
           var v3 = param1.getMethodRef();
           var v4 = v3.readBuffer;
 
@@ -1832,92 +1817,94 @@ extends LicenseOption<DashoCommandLineArguments> {
 
           for (int var21 = 0; var21 < var20.size(); var21++) {
              int var22 = var20.get(var21);
-             var var23 = (RefConstant)v2.getEntry(v3.readByte(var22));
-             param1.setInstruction(var21, var23);
-             var v9 = var23.getClassName();
-             var v10 = var23.getNameAndType();
-             var v11 = v10.getDescriptorRef().getValue();
-             addInstrumentedMember(param0, param1, v9, v11, var21);
-             if (var23 instanceof InvokeDynamicEntry2) {
-                processMemberRules(param1, (InvokeDynamicEntry2)var23);
-                // The call-site name belongs to the bootstrap protocol (for
-                // example a lambda's SAM), not to the implementation owner.
-                // processMemberRules already follows its method handles.
-                continue;
-             }
+             var $var23 = v2.getEntry(v3.readByte(var22));
+             if ($var23 instanceof RefConstant var23) {
+                 param1.setInstruction(var21, var23);
+                 var v9 = var23.getClassName();
+                 var v10 = var23.getNameAndType();
+                 var v11 = v10.getDescriptorRef().getValue();
+                 addInstrumentedMember(param0, param1, v9, v11, var21);
+                 if (var23 instanceof InvokeDynamicEntry2) {
+                     processMemberRules(param1, (InvokeDynamicEntry2) var23);
+                     // The call-site name belongs to the bootstrap protocol (for
+                     // example a lambda's SAM), not to the implementation owner.
+                     // processMemberRules already follows its method handles.
+                     continue;
+                 }
 
-             boolean v12 = false;
-             if (projectContext.isMappingDisabled()) {
-                if (!v10.getKey().equals(BytecodeEmitter.GET_APPLICATION_CONTEXT_METHOD.getName())
-                   || !v10.getDescriptor().getValue().equals(BytecodeEmitter.GET_APPLICATION_CONTEXT_METHOD.getDescriptor())) {
-                   continue;
-                }
-
-                v12 = true;
-             }
-
-             if (isArrayDescriptor(v9)) {
-                ClassInfo v14;
-                try {
-                   String var26;
-                   if (v9.startsWith("[")) {
-                      byte var10001 = 1;
-                      byte var10000 = 2;
-                      var10001 = 4;
-                      byte var25 = 4;
-                      var26 = "java/lang/Object";
-                   } else {
-                      var26 = v9;
-                   }
-
-                   var v13 = var26;
-                   v14 = resolveTypeByName(param0, v13);
-                   v14.incrementReferenceCount();
-                } catch (DashOClassNotFoundException var18) {
-                   handleMissingClass(var18);
-                   continue;
-                }
-
-                var var24 = v10.getDescriptor().getValue();
-                int v15 = v3.readInt(var22);
-                BytecodeMethodModel v16;
-                switch (v15) {
-                   case 182:
-                   case 184:
-                      v16 = findFieldBySignature(v14, v11, var24);
-                      break;
-                   case 183:
-                      v16 = findInheritedField(param0, v14, v11, var24);
-                      break;
-                   case 185:
-                      v16 = findFieldByName(v14, v11, var24);
-                      break;
-                   case 186:
-                      v16 = findMethodAsField(param0, (InvokeDynamicEntry2)var23);
-                      break;
-                   default:
-                      StringBuilder var10002 = new StringBuilder();
-                      byte var10004 = 10;
-                      var10004 = 10;
-                      byte var10003 = 20;
-                      throw new RuntimeException(var10002.append("instruction = ").append(v15).toString());
-                }
-
-                if (v12) {
-                   if (v16 == null) {
-                      reportMissingMethod(param1, v14, v11, var24, false);
-                   }
-                } else {
-                   int v17 = var21;
-                   if (param0.isSerializable() && v16 == null) {
-                      v16 = findFieldBySignature(v14, param1.computeOriginalName(), param1.getDescriptor().getValue());
-                      if (v16 == null) {
+                 boolean v12 = false;
+                 if (projectContext.isMappingDisabled()) {
+                     if (!v10.getKey().equals(BytecodeEmitter.GET_APPLICATION_CONTEXT_METHOD.getName())
+                             || !v10.getDescriptor().getValue().equals(BytecodeEmitter.GET_APPLICATION_CONTEXT_METHOD.getDescriptor())) {
                          continue;
-                      }
-                   }
+                     }
 
-                   applyFieldRule(param1, var23, v11, v14, var24, v16, v15 == 186 ? null : param2 -> param1.setInstruction(v17, param2));
-                }
+                     v12 = true;
+                 }
+
+                 if (isArrayDescriptor(v9)) {
+                     ClassInfo v14;
+                     try {
+                         String var26;
+                         if (v9.startsWith("[")) {
+                             byte var10001 = 1;
+                             byte var10000 = 2;
+                             var10001 = 4;
+                             byte var25 = 4;
+                             var26 = "java/lang/Object";
+                         } else {
+                             var26 = v9;
+                         }
+
+                         var v13 = var26;
+                         v14 = resolveTypeByName(param0, v13);
+                         v14.incrementReferenceCount();
+                     } catch (DashOClassNotFoundException var18) {
+                         handleMissingClass(var18);
+                         continue;
+                     }
+
+                     var var24 = v10.getDescriptor().getValue();
+                     int v15 = v3.readInt(var22);
+                     BytecodeMethodModel v16;
+                     switch (v15) {
+                         case 182:
+                         case 184:
+                             v16 = findFieldBySignature(v14, v11, var24);
+                             break;
+                         case 183:
+                             v16 = findInheritedField(param0, v14, v11, var24);
+                             break;
+                         case 185:
+                             v16 = findFieldByName(v14, v11, var24);
+                             break;
+                         case 186:
+                             v16 = findMethodAsField(param0, (InvokeDynamicEntry2) var23);
+                             break;
+                         default:
+                             StringBuilder var10002 = new StringBuilder();
+                             byte var10004 = 10;
+                             var10004 = 10;
+                             byte var10003 = 20;
+                             throw new RuntimeException(var10002.append("instruction = ").append(v15).toString());
+                     }
+
+                     if (v12) {
+                         if (v16 == null) {
+                             reportMissingMethod(param1, v14, v11, var24, false);
+                         }
+                     } else {
+                         int v17 = var21;
+                         if (param0.isSerializable() && v16 == null) {
+                             v16 = findFieldBySignature(v14, param1.computeOriginalName(), param1.getDescriptor().getValue());
+                             if (v16 == null) {
+                                 continue;
+                             }
+                         }
+
+                         applyFieldRule(param1, var23, v11, v14, var24, v16, v15 == 186 ? null : param2 -> param1.setInstruction(v17, param2));
+                     }
+                 }
              }
           }
        } catch (DashOClassNotFoundException var19) {

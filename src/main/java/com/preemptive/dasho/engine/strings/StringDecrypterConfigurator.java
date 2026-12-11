@@ -1,46 +1,26 @@
 package com.preemptive.dasho.engine.strings;
-import com.preemptive.dasho.project.rules.PatternRuleMatcher;
-import com.preemptive.dasho.support.text.TextAndEscape;
 
-
-import com.preemptive.dasho.project.model.AbstractPatternRule;
-import com.preemptive.dasho.bytecode.model.BytecodeMethodModel;
-import com.preemptive.dasho.bytecode.model.ClassInfo;
-import com.preemptive.dasho.bytecode.model.ClassName;
+import com.preemptive.dasho.bytecode.model.*;
 import com.preemptive.dasho.engine.ClassRepository;
 import com.preemptive.dasho.engine.DashoCommandRuntime;
-import com.preemptive.dasho.bytecode.model.FieldItem;
+import com.preemptive.dasho.engine.TaskProgressReporter;
+import com.preemptive.dasho.engine.protection.ShelfLifeConstants;
+import com.preemptive.dasho.engine.rename.RenameRegistry;
+import com.preemptive.dasho.project.model.AbstractPatternRule;
+import com.preemptive.dasho.project.model.ProjectConfig;
+import com.preemptive.dasho.project.rules.PatternRuleMatcher;
 import com.preemptive.dasho.support.io.FileUtils;
 import com.preemptive.dasho.support.logging.LogPrintStream;
-import com.preemptive.dasho.bytecode.model.MethodTransformer;
-import com.preemptive.dasho.project.model.ProjectConfig;
-import com.preemptive.dasho.engine.rename.RenameRegistry;
-import com.preemptive.dasho.engine.protection.ShelfLifeConstants;
-import com.preemptive.dasho.engine.TaskProgressReporter;
 import com.preemptive.dasho.support.logging.UnsupportedFormatException;
+import com.preemptive.dasho.support.text.TextAndEscape;
 import com.preemptive.exception.CustomEncryptionException;
 import com.preemptive.exception.DashOError;
 import com.preemptive.exception.DashOException;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.Set;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.MethodVisitor;
+
+import java.io.*;
+import java.util.*;
 import java.util.regex.PatternSyntaxException;
 
 public class StringDecrypterConfigurator {
@@ -70,10 +50,14 @@ public class StringDecrypterConfigurator {
 
     public StringDecrypterConfigurator(ProjectConfig param1, LogPrintStream param2, RenameRegistry param3) {
         boolean v4;
-        block8: {
-            block6: {
-                block7: {
-                    block5: {
+        block8:
+        {
+            block6:
+            {
+                block7:
+                {
+                    block5:
+                    {
                         this.configuredDecrypters = new HashMap<String, List<InjectionPlan>>();
                         this.decrypterClasses = new HashMap<String, List<ClassInfo>>();
                         this.stringCipherConfigs = new ArrayList<FieldItem>();
@@ -120,76 +104,76 @@ public class StringDecrypterConfigurator {
         this.resolveConfiguredDecrypters();
     }
 
-   public void configure() {
-      TaskProgressReporter.startPhase(TaskProgressReporter.TaskPhase.STRING_ENCRYPTION_DECRYPTERS);
-      if (this.isEmptyConfig()) {
-         var v1 = new StringBuilder();
+    public void configure() {
+        TaskProgressReporter.startPhase(TaskProgressReporter.TaskPhase.STRING_ENCRYPTION_DECRYPTERS);
+        if (this.isEmptyConfig()) {
+            var v1 = new StringBuilder();
 
-         for (String v3 : this.decrypterClasses.keySet()) {
-            List<ClassInfo> v4 = this.decrypterClasses.get(v3);
-            if (v4.isEmpty()) {
-               throw new DashOError("No suitable place to insert string decrypter method : " + this.classPool.toString());
+            for (String v3 : this.decrypterClasses.keySet()) {
+                List<ClassInfo> v4 = this.decrypterClasses.get(v3);
+                if (v4.isEmpty()) {
+                    throw new DashOError("No suitable place to insert string decrypter method : " + this.classPool.toString());
+                }
+
+                for (InjectionPlan v7 : this.configuredDecrypters.get(v3)) {
+                    ClassInfo v8 = this.createDecrypterClass(v3, v7);
+                    TaskProgressReporter.onClassStart(v8);
+                    if (v8 == null) {
+                        throw new DashOError("No suitable place to insert string decrypter " + v7.toString());
+                    }
+
+                    var v9 = v7.createStringPool(v8);
+                    this.logStream.warn("Added string decrypter " + v9.getName());
+                    if (!v8.isPublic()) {
+                        if (this.decrypterFactory.isInnerClassRenamingEnabled()) {
+                            this.logStream.printMessage(new UnsupportedFormatException("String decrypter " + v9.getName() + " placed in non-public class"));
+                        } else {
+                            v8.makePublic();
+                        }
+                    }
+
+                    if (v8.isInterface()) {
+                        throw new DashOError("String decrypter " + v9.getName() + " placed in an interface.");
+                    }
+
+                    var v10 = v7.getReport();
+                    v10.setOwner(v8);
+
+                    for (FieldItem v12 : this.stringCipherConfigs) {
+                        if (v12.getOwner() == v8) {
+                            String v13 = v12.getDescriptor();
+                            if (!v13.equals(v8.getBinaryName())) {
+                                throw new DashOError(
+                                        "The new name for the configured String Decrypter "
+                                                + v12.getTypeName()
+                                                + ", "
+                                                + v8.getRenamedName()
+                                                + ", does not match the previous name "
+                                                + v12.getDescriptor()
+                                                + "."
+                                );
+                            }
+                            break;
+                        }
+                    }
+
+                    v10.setName(v8.getBinaryName());
+                    v1.append(v10.getSignature());
+                    TaskProgressReporter.onClassDone(v8, false);
+                }
+
+                if (this.decompiler.isInstrumented()) {
+                    v1.append(this.decompiler.getClassFile().getSignature());
+                }
             }
 
-            for (InjectionPlan v7 : this.configuredDecrypters.get(v3)) {
-               ClassInfo v8 = this.createDecrypterClass(v3, v7);
-               TaskProgressReporter.onClassStart(v8);
-               if (v8 == null) {
-                  throw new DashOError("No suitable place to insert string decrypter " + v7.toString());
-               }
-
-               var v9 = v7.createStringPool(v8);
-               this.logStream.warn("Added string decrypter " + v9.getName());
-               if (!v8.isPublic()) {
-                  if (this.decrypterFactory.isInnerClassRenamingEnabled()) {
-                     this.logStream.printMessage(new UnsupportedFormatException("String decrypter " + v9.getName() + " placed in non-public class"));
-                  } else {
-                     v8.makePublic();
-                  }
-               }
-
-               if (v8.isInterface()) {
-                  throw new DashOError("String decrypter " + v9.getName() + " placed in an interface.");
-               }
-
-               var v10 = v7.getReport();
-               v10.setOwner(v8);
-
-               for (FieldItem v12 : this.stringCipherConfigs) {
-                  if (v12.getOwner() == v8) {
-                     String v13 = v12.getDescriptor();
-                     if (!v13.equals(v8.getBinaryName())) {
-                        throw new DashOError(
-                           "The new name for the configured String Decrypter "
-                              + v12.getTypeName()
-                              + ", "
-                              + v8.getRenamedName()
-                              + ", does not match the previous name "
-                              + v12.getDescriptor()
-                              + "."
-                        );
-                     }
-                     break;
-                  }
-               }
-
-               v10.setName(v8.getBinaryName());
-               v1.append(v10.getSignature());
-               TaskProgressReporter.onClassDone(v8, false);
+            if (!this.decrypterFactory.isMappingDisabled()) {
+                this.writeCipherClass(v1.toString());
             }
+        }
 
-            if (this.decompiler.isInstrumented()) {
-               v1.append(this.decompiler.getClassFile().getSignature());
-            }
-         }
-
-         if (!this.decrypterFactory.isMappingDisabled()) {
-            this.writeCipherClass(v1.toString());
-         }
-      }
-
-      TaskProgressReporter.endPhase(TaskProgressReporter.TaskPhase.STRING_ENCRYPTION_DECRYPTERS);
-   }
+        TaskProgressReporter.endPhase(TaskProgressReporter.TaskPhase.STRING_ENCRYPTION_DECRYPTERS);
+    }
 
     private final void writeCipherClass(String param1) {
         if (this.isCustomEncryptionConfigured()) {
@@ -204,125 +188,120 @@ public class StringDecrypterConfigurator {
             }
             v2 = new BufferedWriter(new FileWriter(v3));
             v2.write(param1);
-        }
-        catch (FileNotFoundException v3) {
+        } catch (FileNotFoundException v3) {
             throw new DashOError("Unable to find file: " + this.decrypterFactory.getSyntheticFile(), v3);
-        }
-        catch (IOException v3) {
+        } catch (IOException v3) {
             throw new DashOError("Error writing to: " + this.decrypterFactory.getSyntheticFile(), v3);
-        }
-        catch (NullPointerException v3) {
+        } catch (NullPointerException v3) {
             this.logStream.printMessage(new UnsupportedFormatException("Unable to find the string encryption output map file. This file will be required to recreate the encryptions for an incremental obfuscation.  Please configure it."));
-        }
-        finally {
+        } finally {
             if (v2 != null) {
                 try {
                     v2.close();
-                }
-                catch (IOException iOException) {
+                } catch (IOException iOException) {
                 }
             }
         }
     }
 
-   public List<ClassInfo> createDecrypters(Set<ClassInfo> param1) {
-      List<ClassInfo> v2 = new ArrayList<ClassInfo>();
-      if (!this.isEmptyConfig()) {
-         return v2;
-      } else {
-         if (!this.stringCipherConfigs.isEmpty()) {
-            for (ClassInfo var14 : param1) {
-               for (FieldItem var21 : this.stringCipherConfigs) {
-                  if (var21.getTypeName().equals(var14.getResolvedRef())) {
-                     var21.setOwner(var14);
-                     if (!var14.isPublic() && this.decrypterFactory.isInnerClassRenamingEnabled() && !this.classPool.matchesType(var14)) {
-                        throw new DashOError("Configured String Decrypter class '" + var14.getSimpleName() + "' no longer matches criteria and is not public.");
-                     }
+    public List<ClassInfo> createDecrypters(Set<ClassInfo> param1) {
+        List<ClassInfo> v2 = new ArrayList<ClassInfo>();
+        if (!this.isEmptyConfig()) {
+            return v2;
+        } else {
+            if (!this.stringCipherConfigs.isEmpty()) {
+                for (ClassInfo var14 : param1) {
+                    for (FieldItem var21 : this.stringCipherConfigs) {
+                        if (var21.getTypeName().equals(var14.getResolvedRef())) {
+                            var21.setOwner(var14);
+                            if (!var14.isPublic() && this.decrypterFactory.isInnerClassRenamingEnabled() && !this.classPool.matchesType(var14)) {
+                                throw new DashOError("Configured String Decrypter class '" + var14.getSimpleName() + "' no longer matches criteria and is not public.");
+                            }
 
-                     if (var14.isInterface() && !this.classPool.matchesType(var14)) {
-                        throw new DashOError(
-                           "Configured String Decrypter class '" + var14.getSimpleName() + "' no longer matches criteria and is now an interface."
-                        );
-                     }
+                            if (var14.isInterface() && !this.classPool.matchesType(var14)) {
+                                throw new DashOError(
+                                        "Configured String Decrypter class '" + var14.getSimpleName() + "' no longer matches criteria and is now an interface."
+                                );
+                            }
 
-                     this.registerDecrypter(var14);
-                  }
-               }
-            }
+                            this.registerDecrypter(var14);
+                        }
+                    }
+                }
 
-            for (FieldItem var15 : this.stringCipherConfigs) {
-               if (var15.getOwner() == null) {
-                  for (ClassInfo var22 : v2) {
-                     if (var22.getBinaryName().equals(var15.getTypeName().getInternalName())) {
-                        var15.setOwner(var22);
-                        break;
-                     }
-                  }
+                for (FieldItem var15 : this.stringCipherConfigs) {
+                    if (var15.getOwner() == null) {
+                        for (ClassInfo var22 : v2) {
+                            if (var22.getBinaryName().equals(var15.getTypeName().getInternalName())) {
+                                var15.setOwner(var22);
+                                break;
+                            }
+                        }
 
-                  if (var15.getOwner() == null) {
-                     var var20 = this.createDecrypterFromConfig(var15);
-                     v2.add(var20);
-                     this.registerDecrypter(var20);
-                  }
-               }
-            }
-         } else {
-            var v3 = this.decrypterFactory.getNativeLibraryEntries();
-
-            for (ClassInfo v5 : param1) {
-               if (!this.isExcluded(v5)
-                  && !v5.getBinaryName().contains("$")
-                  && !this.classPool.isExcludedPackage(v5.getInternalName())
-                  && (this.classPool.matchesType(v5) || isMainClass(v5))
-                  && !AbstractPatternRule.matchesTypeList(v3, v5)
-                  && (!this.decrypterFactory.isMappingDisabled() || !v5.getBinaryName().endsWith("/R"))) {
-                  this.registerDecrypter(v5);
-               }
-            }
-
-            if (this.customEncryptionConfigured) {
-               List<ClassInfo> var12 = this.decrypterClasses.get("GLOBAL");
-               if (var12 == null || var12.isEmpty()) {
-                  throw new DashOError("Unable to add string decrypters, decrypter criteria matched no input classes: " + this.classPool);
-               }
+                        if (var15.getOwner() == null) {
+                            var var20 = this.createDecrypterFromConfig(var15);
+                            v2.add(var20);
+                            this.registerDecrypter(var20);
+                        }
+                    }
+                }
             } else {
-               boolean var13 = false;
+                var v3 = this.decrypterFactory.getNativeLibraryEntries();
 
-               for (String v6 : this.getUsedClassNames()) {
-                  var v7 = this.decrypterClasses.get(v6);
-                  if (v7 != null && !v7.isEmpty()) {
-                     var13 = true;
-                  } else {
-                     var v8 = new File(v6);
-                     if (!ShelfLifeConstants.SHELF_LIFE_JARS.contains(v8.getName())) {
-                        this.logStream
-                           .printMessage(
-                              new UnsupportedFormatException(
-                                 "Unable to add string decrypters for '"
-                                    + FileUtils.getRelativePath(this.decrypterFactory.getProjectFile(), v8)
-                                    + "', decrypter criteria matched no input classes: "
-                                    + this.classPool
-                              )
-                           );
-                     }
-                  }
-               }
+                for (ClassInfo v5 : param1) {
+                    if (!this.isExcluded(v5)
+                            && !v5.getBinaryName().contains("$")
+                            && !this.classPool.isExcludedPackage(v5.getInternalName())
+                            && (this.classPool.matchesType(v5) || isMainClass(v5))
+                            && !AbstractPatternRule.matchesTypeList(v3, v5)
+                            && (!this.decrypterFactory.isMappingDisabled() || !v5.getBinaryName().endsWith("/R"))) {
+                        this.registerDecrypter(v5);
+                    }
+                }
 
-               if (!var13) {
-                  throw new DashOError("Unable to add string decrypters, decrypter criteria matched no input classes: " + this.classPool);
-               }
+                if (this.customEncryptionConfigured) {
+                    List<ClassInfo> var12 = this.decrypterClasses.get("GLOBAL");
+                    if (var12 == null || var12.isEmpty()) {
+                        throw new DashOError("Unable to add string decrypters, decrypter criteria matched no input classes: " + this.classPool);
+                    }
+                } else {
+                    boolean var13 = false;
+
+                    for (String v6 : this.getUsedClassNames()) {
+                        var v7 = this.decrypterClasses.get(v6);
+                        if (v7 != null && !v7.isEmpty()) {
+                            var13 = true;
+                        } else {
+                            var v8 = new File(v6);
+                            if (!ShelfLifeConstants.SHELF_LIFE_JARS.contains(v8.getName())) {
+                                this.logStream
+                                        .printMessage(
+                                                new UnsupportedFormatException(
+                                                        "Unable to add string decrypters for '"
+                                                                + FileUtils.getRelativePath(this.decrypterFactory.getProjectFile(), v8)
+                                                                + "', decrypter criteria matched no input classes: "
+                                                                + this.classPool
+                                                )
+                                        );
+                            }
+                        }
+                    }
+
+                    if (!var13) {
+                        throw new DashOError("Unable to add string decrypters, decrypter criteria matched no input classes: " + this.classPool);
+                    }
+                }
+
+                v2.addAll(this.generateDecrypterClasses());
             }
 
-            v2.addAll(this.generateDecrypterClasses());
-         }
+            for (List<ClassInfo> var16 : this.decrypterClasses.values()) {
+                var16.sort(DEFAULT_EXCLUDED_PREFIXES);
+            }
 
-         for (List<ClassInfo> var16 : this.decrypterClasses.values()) {
-            var16.sort(DEFAULT_EXCLUDED_PREFIXES);
-         }
-
-         return v2;
-      }
-   }
+            return v2;
+        }
+    }
 
     private static boolean isMainClass(ClassInfo param0) {
         BytecodeMethodModel v2;
@@ -340,42 +319,42 @@ public class StringDecrypterConfigurator {
         return true;
     }
 
-   private final List<ClassInfo> generateDecrypterClasses() {
-      var v1 = new ArrayList();
-      var v2 = new HashSet();
+    private final List<ClassInfo> generateDecrypterClasses() {
+        var v1 = new ArrayList();
+        var v2 = new HashSet();
 
-      for (String v4 : this.getUsedClassNames()) {
-         var v5 = new ArrayList();
-         var v6 = this.configuredDecrypters.get(v4);
-         var v7 = this.decrypterClasses.get(v4);
-         if (v7 != null) {
-            int v8 = 0;
+        for (String v4 : this.getUsedClassNames()) {
+            var v5 = new ArrayList();
+            var v6 = this.configuredDecrypters.get(v4);
+            var v7 = this.decrypterClasses.get(v4);
+            if (v7 != null) {
+                int v8 = 0;
 
-            for (int v9 = 0; v9 < v6.size(); v9++) {
-               var v10 = (ClassInfo)v7.get(v8);
-               var v11 = this.composeClassName(v10.getBinaryName(), v2);
-               if (v11 == null) {
-                  v7.remove(v8);
-                  if (v7.isEmpty()) {
-                     throw new DashOError("Unable to create decryption classes");
-                  }
+                for (int v9 = 0; v9 < v6.size(); v9++) {
+                    var v10 = (ClassInfo) v7.get(v8);
+                    var v11 = this.composeClassName(v10.getBinaryName(), v2);
+                    if (v11 == null) {
+                        v7.remove(v8);
+                        if (v7.isEmpty()) {
+                            throw new DashOError("Unable to create decryption classes");
+                        }
 
-                  v8 %= v7.size();
-               } else {
-                  v2.add(v11);
-                  var v12 = readGeneratedClass(new ClassName(v11));
-                  v5.add(v12);
-                  v8 = (v8 + 1) % v7.size();
-               }
+                        v8 %= v7.size();
+                    } else {
+                        v2.add(v11);
+                        var v12 = readGeneratedClass(new ClassName(v11));
+                        v5.add(v12);
+                        v8 = (v8 + 1) % v7.size();
+                    }
+                }
+
+                this.decrypterClasses.put(v4, v5);
+                v1.addAll(v5);
             }
+        }
 
-            this.decrypterClasses.put(v4, v5);
-            v1.addAll(v5);
-         }
-      }
-
-      return v1;
-   }
+        return v1;
+    }
 
     private final String composeClassName(String param1, Set<String> param2) {
         StringBuilder v3 = new StringBuilder();
@@ -397,8 +376,8 @@ public class StringDecrypterConfigurator {
             try {
                 v5.findClass(v4);
                 continue;
+            } catch (DashOException dashOException) {
             }
-            catch (DashOException dashOException) {}
             break;
         }
         if (v7 < 1000) {
@@ -434,7 +413,7 @@ public class StringDecrypterConfigurator {
         }
         String v4 = param2.getMode();
         String v5 = param2.getName();
-        List<ClassInfo> v6 = (List<ClassInfo>)this.decrypterClasses.get(param1);
+        List<ClassInfo> v6 = (List<ClassInfo>) this.decrypterClasses.get(param1);
         for (ClassInfo v8 : v6) {
             if (v8.findField(v4, v5) != null) continue;
             v3 = v8;
@@ -488,6 +467,7 @@ public class StringDecrypterConfigurator {
     }
 
     public static ClassInfo createDecrypterFromName(String param0, List<InjectionPlan> param1) throws DashOException {
+        //todo fix
         byte[] v7 = StringDecrypterConfigurator.buildKeyBytes(param1, param0);
         try {
             java.io.FileOutputStream v8 = new java.io.FileOutputStream("F:/Documents/deepseek-harness/default-workspace/match-s2-re/build/gen-" + param0.replace('/', '_') + ".bin");
@@ -508,49 +488,49 @@ public class StringDecrypterConfigurator {
     /*
      * Exception decompiling
      */
-   public InstrumentedClassLoader decompile(ClassRepository param1) throws CustomEncryptionException {
-      if (this.decompiler.isInstrumented()) {
-         this.decompiler.loadClassFile(DashoCommandRuntime.getClassSource());
-         this.decompiler.setPool(param1);
-         if (this.decompiler.isInstrumented()) {
-            if (this.decompiler.isInstrumented()
-               && (this.decrypterFactory.getApplicationIconEntries() == null || this.decrypterFactory.getApplicationIconEntries().isEmpty())) {
-               this.logStream.printMessage(new UnsupportedFormatException("Custom encryption is configured, but no classes or methods are set to use it."));
-               this.decompiler.close();
-            }
-
+    public InstrumentedClassLoader decompile(ClassRepository param1) throws CustomEncryptionException {
+        if (this.decompiler.isInstrumented()) {
+            this.decompiler.loadClassFile(DashoCommandRuntime.getClassSource());
+            this.decompiler.setPool(param1);
             if (this.decompiler.isInstrumented()) {
-               if (!AbstractPatternRule.matchesCombined(
-                  this.decrypterFactory.getResourceShrinkEntries(), this.decrypterFactory.getApplicationIconEntries(), true
-               )) {
-                  this.logStream
-                     .printMessage(
-                        new UnsupportedFormatException("Some of the methods set to use custom encryption are not included in overall string encryption.")
-                     );
-               }
+                if (this.decompiler.isInstrumented()
+                        && (this.decrypterFactory.getApplicationIconEntries() == null || this.decrypterFactory.getApplicationIconEntries().isEmpty())) {
+                    this.logStream.printMessage(new UnsupportedFormatException("Custom encryption is configured, but no classes or methods are set to use it."));
+                    this.decompiler.close();
+                }
 
-               if (AbstractPatternRule.matchesBoth(this.decrypterFactory.getManifestEntries(), this.decrypterFactory.getApplicationIconEntries())) {
-                  this.logStream
-                     .printMessage(
-                        new UnsupportedFormatException("Some of the methods set to use custom encryption are excluded from overall string encryption.")
-                     );
-               }
+                if (this.decompiler.isInstrumented()) {
+                    if (!AbstractPatternRule.matchesCombined(
+                            this.decrypterFactory.getResourceShrinkEntries(), this.decrypterFactory.getApplicationIconEntries(), true
+                    )) {
+                        this.logStream
+                                .printMessage(
+                                        new UnsupportedFormatException("Some of the methods set to use custom encryption are not included in overall string encryption.")
+                                );
+                    }
 
-               for (TextAndEscape v4 : this.decrypterFactory.getLibraryEntries()) {
-                  try {
-                     var v5 = new PatternRuleMatcher(v4);
-                     if (v5.matchesRule(this.decompiler.getClassModel())) {
-                        throw new DashOError("The configured decryption class is configured to be removed. This will prevent strings from being decrypted.");
-                     }
-                  } catch (PatternSyntaxException var6) {
-                  }
-               }
+                    if (AbstractPatternRule.matchesBoth(this.decrypterFactory.getManifestEntries(), this.decrypterFactory.getApplicationIconEntries())) {
+                        this.logStream
+                                .printMessage(
+                                        new UnsupportedFormatException("Some of the methods set to use custom encryption are excluded from overall string encryption.")
+                                );
+                    }
+
+                    for (TextAndEscape v4 : this.decrypterFactory.getLibraryEntries()) {
+                        try {
+                            var v5 = new PatternRuleMatcher(v4);
+                            if (v5.matchesRule(this.decompiler.getClassModel())) {
+                                throw new DashOError("The configured decryption class is configured to be removed. This will prevent strings from being decrypted.");
+                            }
+                        } catch (PatternSyntaxException var6) {
+                        }
+                    }
+                }
             }
-         }
-      }
+        }
 
-      return this.decompiler;
-   }
+        return this.decompiler;
+    }
 
     private final ClassInfo createDecrypterFromConfig(FieldItem param1) {
         ClassName v2 = param1.getTypeName();
@@ -571,8 +551,7 @@ public class StringDecrypterConfigurator {
             ClassInfo v3 = ClassInfo.fromBytes(param0, v1.toByteArray());
             v3.incrementReferenceCount();
             return v3;
-        }
-        catch (DashOException v4) {
+        } catch (DashOException v4) {
             throw new DashOError("Unable to read generated class '" + param0 + "'", v4);
         }
     }
@@ -617,11 +596,9 @@ public class StringDecrypterConfigurator {
                 }
                 v5 = v2.readLine();
             }
-        }
-        catch (FileNotFoundException v9) {
+        } catch (FileNotFoundException v9) {
             throw new DashOError("Unable to find configured file: " + param1, v9);
-        }
-        catch (IOException v9) {
+        } catch (IOException v9) {
             throw new DashOError("Error reading file: " + param1, v9);
         }
         return v3;
@@ -713,8 +690,8 @@ public class StringDecrypterConfigurator {
             ArrayList<StringDecrypterInjector> v3 = new ArrayList<StringDecrypterInjector>();
             for (InjectionPlan v5 : v2) {
                 if (!(v5 instanceof StringDecrypterInjector)) continue;
-                v3.add((StringDecrypterInjector)v5);
-                ((StringDecrypterInjector)v5).setChildInjectors(v3);
+                v3.add((StringDecrypterInjector) v5);
+                ((StringDecrypterInjector) v5).setChildInjectors(v3);
             }
         }
     }
